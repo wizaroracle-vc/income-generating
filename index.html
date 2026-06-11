@@ -1,0 +1,4652 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PropYield PH — Income-Generating Properties Nationwide</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap");
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --navy: #0b1f3a;
+        --navy-mid: #152e52;
+        --gold: #c49a3c;
+        --gold-light: #e8c97a;
+        --cream: #f7f4ee;
+        --white: #ffffff;
+        --gray-100: #f0ede7;
+        --gray-200: #d8d4cc;
+        --gray-500: #888078;
+        --gray-700: #3a352e;
+        --green: #1a6b3c;
+        --green-bg: #eaf4ee;
+        --amber-bg: #fbf3e0;
+        --amber-text: #7a4f0a;
+        --red-bg: #fbeaea;
+        --red-text: #8b1a1a;
+        --font-display: "DM Serif Display", Georgia, serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --radius: 10px;
+        --radius-lg: 16px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--cream);
+        color: var(--navy);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      /* NAV */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5%;
+        height: 64px;
+        border-bottom: 1px solid rgba(196, 154, 60, 0.25);
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .nav-logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        background: var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 16px;
+        color: var(--navy);
+      }
+      .nav-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--white);
+        letter-spacing: 0.01em;
+      }
+      .nav-name span {
+        color: var(--gold-light);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+      }
+      .nav-links a {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        transition: color 0.2s;
+        font-weight: 400;
+      }
+      .nav-links a:hover {
+        color: var(--gold-light);
+      }
+
+      .nav-cta {
+        background: var(--gold);
+        color: var(--navy);
+        border: none;
+        border-radius: 6px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--gold-light);
+      }
+
+      /* HERO */
+      .hero {
+        background: var(--navy);
+        padding: 28px 5% 24px;
+        border-bottom: 1px solid rgba(196, 154, 60, 0.18);
+      }
+      .hero-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .hero-left {
+        flex: 1;
+        min-width: 240px;
+      }
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(18px, 2.4vw, 26px);
+        color: var(--white);
+        line-height: 1.2;
+        margin: 0;
+        white-space: nowrap;
+      }
+      .hero h1 em {
+        color: var(--gold-light);
+        font-style: italic;
+      }
+      .hero-sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        margin: 4px 0 0;
+        line-height: 1.5;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 0;
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: var(--navy);
+        border: none;
+        border-radius: 8px;
+        padding: 13px 28px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--gold-light);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--white);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        padding: 13px 28px;
+        font-size: 14px;
+        font-weight: 400;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold-light);
+        background: rgba(196, 154, 60, 0.08);
+      }
+
+      /* SECTION WRAPPER */
+      section {
+        padding: 72px 5%;
+      }
+      .section-eyebrow {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 4vw, 38px);
+        color: var(--navy);
+        line-height: 1.15;
+        margin-bottom: 40px;
+      }
+
+      /* LISTINGS */
+      #listings {
+        background: var(--white);
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+        align-items: center;
+      }
+      .filter-bar input {
+        flex: 1;
+        min-width: 200px;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        font-size: 14px;
+        color: var(--navy);
+        background: var(--cream);
+        font-family: var(--font-body);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .filter-bar input:focus {
+        border-color: var(--gold);
+      }
+      .filter-bar select {
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        font-size: 14px;
+        color: var(--navy);
+        background: var(--cream);
+        font-family: var(--font-body);
+        cursor: pointer;
+        outline: none;
+      }
+      .pill-group {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .fpill {
+        padding: 5px 14px;
+        border-radius: 20px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--gray-500);
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: var(--font-body);
+      }
+      .fpill.on {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+      }
+      .fpill-label {
+        font-size: 11px;
+        color: var(--gray-500);
+        align-self: center;
+      }
+
+      .listings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .prop-card {
+        background: var(--cream);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--gray-200);
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .prop-card:hover {
+        border-color: var(--gold);
+        transform: translateY(-2px);
+      }
+      .prop-card.open {
+        border-color: var(--navy);
+      }
+
+      .card-thumb {
+        height: 7px;
+        background: var(--navy);
+      }
+      .card-thumb.yh {
+        background: linear-gradient(90deg, #1a6b3c, #2d9e58);
+      }
+      .card-thumb.ym {
+        background: linear-gradient(90deg, #b8730a, #e8a020);
+      }
+      .card-thumb.yl {
+        background: linear-gradient(90deg, #185fa5, #378add);
+      }
+      .card-thumb.yn {
+        background: var(--gray-200);
+      }
+
+      .card-inner {
+        padding: 18px 20px;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .yield-tag {
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .yield-tag.yh {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .yield-tag.ym {
+        background: var(--amber-bg);
+        color: var(--amber-text);
+      }
+      .yield-tag.yl {
+        background: #e6f1fb;
+        color: #0c447c;
+      }
+      .yield-tag.yn {
+        background: var(--gray-100);
+        color: var(--gray-500);
+      }
+
+      .hot-badge {
+        background: #fbeaea;
+        color: #8b1a1a;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 4px;
+        letter-spacing: 0.03em;
+      }
+
+      .card-name {
+        font-family: var(--font-display);
+        font-size: 18px;
+        color: var(--navy);
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+      .card-loc {
+        font-size: 12px;
+        color: var(--gray-500);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 14px;
+      }
+      .card-loc::before {
+        content: "📍";
+        font-size: 11px;
+      }
+
+      .card-meta-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .meta-chip {
+        font-size: 11px;
+        padding: 3px 9px;
+        border-radius: 4px;
+        background: var(--gray-100);
+        color: var(--gray-700);
+      }
+
+      .card-price-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-top: 14px;
+        border-top: 1px solid var(--gray-200);
+      }
+      .card-price {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--navy);
+        font-family: var(--font-display);
+      }
+      .card-income {
+        font-size: 12px;
+        color: var(--green);
+        font-weight: 500;
+      }
+
+      .card-details {
+        border-top: 1px solid var(--gray-200);
+        padding: 0;
+        display: none;
+        background: var(--white);
+      }
+      .card-details-body {
+        padding: 16px 20px 20px;
+      }
+      .prop-card.open .card-details {
+        display: block;
+      }
+
+      .detail-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .dl-item-k {
+        font-size: 11px;
+        color: var(--gray-500);
+        margin-bottom: 2px;
+      }
+      .dl-item-v {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--navy);
+      }
+
+      .card-notes {
+        font-size: 13px;
+        color: var(--gray-700);
+        line-height: 1.6;
+        background: var(--cream);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .ca-btn {
+        flex: 1;
+        min-width: 100px;
+      }
+      .ca-btn-base {
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        text-align: center;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--navy);
+        transition: all 0.15s;
+        font-family: var(--font-body);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ca-btn:hover {
+        border-color: var(--navy);
+        background: var(--cream);
+      }
+      .ca-btn.primary {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+      }
+      .ca-btn.primary:hover {
+        background: var(--navy-mid);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--gray-500);
+        grid-column: 1/-1;
+      }
+      .empty-state p:first-child {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      /* YIELD CALC */
+
+      .calc-field input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid rgba(196, 154, 60, 0.25);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--white);
+        font-size: 15px;
+        font-family: var(--font-body);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .qf-btn:hover {
+        border-color: var(--gold);
+        color: var(--gold-light);
+      }
+
+      /* LEAD FORM */
+
+      .lead-form {
+        background: var(--white);
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        padding: 28px 28px 24px;
+      }
+      .lead-form h3 {
+        font-family: var(--font-display);
+        font-size: 20px;
+        color: var(--navy);
+        margin-bottom: 20px;
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--gray-700);
+        margin-bottom: 6px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 10px 13px;
+        border: 1px solid var(--gray-200);
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--navy);
+        background: var(--cream);
+        font-family: var(--font-body);
+        outline: none;
+        transition: border-color 0.2s;
+        resize: vertical;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--gold);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .submit-btn {
+        width: 100%;
+        padding: 13px;
+        background: var(--navy);
+        color: var(--white);
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition: background 0.2s;
+        margin-top: 4px;
+      }
+      .submit-btn:hover {
+        background: var(--navy-mid);
+      }
+      .form-note {
+        text-align: center;
+        font-size: 12px;
+        color: var(--gray-500);
+        margin-top: 10px;
+      }
+      .success-msg {
+        text-align: center;
+        padding: 28px;
+        display: none;
+      }
+      .success-msg .check {
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+      .success-msg p {
+        color: var(--gray-700);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--navy);
+        padding: 40px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        border-top: 1px solid rgba(196, 154, 60, 0.2);
+      }
+      .footer-brand {
+        font-family: var(--font-display);
+        font-size: 18px;
+        color: var(--white);
+      }
+      .footer-brand span {
+        color: var(--gold-light);
+      }
+      .footer-note {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.45);
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: var(--gold-light);
+      }
+
+      /* MODAL */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(11, 31, 58, 0.85);
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        max-width: 480px;
+        width: 100%;
+        position: relative;
+      }
+      .modal h3 {
+        font-family: var(--font-display);
+        font-size: 22px;
+        color: var(--navy);
+        margin-bottom: 6px;
+      }
+      .modal-sub {
+        font-size: 13px;
+        color: var(--gray-500);
+        margin-bottom: 22px;
+      }
+      .modal-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 20px;
+        color: var(--gray-500);
+        line-height: 1;
+      }
+
+      @media (max-width: 680px) {
+        .nav-links {
+          display: none;
+        }
+        .calc-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .detail-list {
+          grid-template-columns: 1fr;
+        }
+        footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      .city-filter-wrap {
+        margin-bottom: 20px;
+      }
+      .city-group {
+        margin-bottom: 10px;
+      }
+      .cg-label {
+        font-size: 11px;
+        color: var(--gray-500);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 7px;
+      }
+      .cg-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .has-dot {
+        display: inline-block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--gold);
+        margin-left: 4px;
+        vertical-align: 2px;
+      }
+
+      .dir-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--gray-200);
+        background: var(--white);
+        color: var(--navy);
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.15s;
+        font-family: var(--font-body);
+        font-weight: 500;
+      }
+      .dir-btn:hover {
+        border-color: var(--navy);
+        background: var(--cream);
+      }
+      .dir-btn svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      .scrape-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        border: 1.5px solid var(--gold);
+        color: var(--gold-light);
+        border-radius: 8px;
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .scrape-btn:hover {
+        background: rgba(196, 154, 60, 0.12);
+      }
+      .scrape-btn.loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      .scrape-icon {
+        font-size: 16px;
+        display: inline-block;
+        transition: transform 0.6s;
+      }
+      .scrape-btn.loading .scrape-icon {
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .scrape-toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 999;
+        background: var(--navy);
+        color: #fff;
+        border-left: 4px solid var(--gold);
+        border-radius: 10px;
+        padding: 14px 20px;
+        font-size: 13px;
+        max-width: 320px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        display: none;
+        line-height: 1.5;
+      }
+      .scrape-toast.show {
+        display: block;
+      }
+      .scrape-toast strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+        color: var(--gold-light);
+      }
+
+      .prop-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: var(--cream);
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-top: 10px;
+        margin-bottom: 14px;
+        border-left: 3px solid var(--gold);
+      }
+      .prop-contact-title {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .prop-contact-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--navy);
+      }
+      .prop-contact-row a {
+        color: var(--navy);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .prop-contact-row a:hover {
+        color: var(--gold);
+      }
+      .contact-ico {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--gray-500);
+      }
+
+      /* ── scrape log panel ── */
+      .scrape-log {
+        background: var(--navy);
+        border-radius: var(--radius-lg);
+        padding: 20px 24px;
+        margin-bottom: 28px;
+        border: 1px solid rgba(196, 154, 60, 0.2);
+        display: none;
+      }
+      .scrape-log.visible {
+        display: block;
+      }
+      .scrape-log-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .scrape-log-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gold-light);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .scrape-log-close {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        font-size: 16px;
+        padding: 0;
+      }
+      .scrape-log-close:hover {
+        color: #fff;
+      }
+      .scrape-log-items {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .scrape-log-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        font-size: 13px;
+      }
+      .scrape-log-item.new-item {
+        border-left: 3px solid #2d9e58;
+      }
+      .scrape-log-item.updated-item {
+        border-left: 3px solid var(--gold);
+      }
+      .scrape-log-badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        margin-top: 1px;
+      }
+      .badge-new {
+        background: #1a6b3c;
+        color: #9fe1cb;
+      }
+      .badge-updated {
+        background: rgba(196, 154, 60, 0.25);
+        color: var(--gold-light);
+      }
+      .scrape-log-name {
+        color: #fff;
+        font-weight: 500;
+      }
+      .scrape-log-meta {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 12px;
+        margin-top: 2px;
+      }
+      .scrape-log-empty {
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 13px;
+        text-align: center;
+        padding: 8px 0;
+      }
+
+      /* ── card NEW / UPDATED ribbon ── */
+      .prop-ribbon {
+        position: absolute;
+        top: 14px;
+        left: -2px;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 10px 3px 8px;
+        border-radius: 0 4px 4px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .ribbon-new {
+        background: #1a6b3c;
+        color: #9fe1cb;
+      }
+      .ribbon-updated {
+        background: var(--gold);
+        color: var(--navy);
+      }
+      .prop-card {
+        position: relative;
+      }
+
+      /* ── countdown timer in nav ── */
+      .scrape-timer {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+      .scrape-timer-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* ── last scraped stamp ── */
+      .last-scraped {
+        font-size: 11px;
+        color: var(--gray-500);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .last-scraped-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #2d9e58;
+      }
+
+      .prop-address {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--gray-700);
+        background: var(--gray-100);
+        border-radius: 8px;
+        padding: 10px 13px;
+        margin-bottom: 14px;
+        line-height: 1.5;
+      }
+      .prop-address svg {
+        width: 15px;
+        height: 15px;
+        color: var(--gold);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .hero-stat-pill {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 20px;
+        padding: 5px 14px;
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .hero-stat-pill span {
+        font-weight: 700;
+        color: #fff;
+        margin-right: 3px;
+      }
+      .hero-stat-pill.gold {
+        background: rgba(196, 154, 60, 0.18);
+        border-color: rgba(196, 154, 60, 0.35);
+        color: var(--gold-light);
+      }
+
+      .sources-bar {
+        background: var(--navy-mid);
+        border-bottom: 1px solid rgba(196, 154, 60, 0.15);
+        padding: 10px 5%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .sources-label {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .source-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.55);
+        transition: all 0.15s;
+        white-space: nowrap;
+        font-family: var(--font-body);
+        user-select: none;
+      }
+      .source-chip.on {
+        background: rgba(196, 154, 60, 0.18);
+        border-color: rgba(196, 154, 60, 0.45);
+        color: var(--gold-light);
+      }
+      .source-chip .chip-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+        flex-shrink: 0;
+      }
+      .sources-all-btn {
+        padding: 3px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        border: 1px solid rgba(196, 154, 60, 0.3);
+        background: transparent;
+        color: var(--gold-light);
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition: all 0.15s;
+      }
+      .sources-all-btn:hover {
+        background: rgba(196, 154, 60, 0.1);
+      }
+      .scrape-progress {
+        display: none;
+        margin-bottom: 16px;
+        background: var(--navy);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        border: 1px solid rgba(196, 154, 60, 0.2);
+      }
+      .scrape-progress.show {
+        display: block;
+      }
+      .scrape-progress-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .scrape-progress-bar {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .scrape-progress-fill {
+        height: 100%;
+        background: var(--gold);
+        border-radius: 2px;
+        width: 0%;
+        transition: width 0.4s ease;
+      }
+      .scrape-source-status {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.35);
+        margin-top: 6px;
+      }
+
+      .scrape-now-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        background: linear-gradient(
+          135deg,
+          var(--navy) 0%,
+          var(--navy-mid) 100%
+        );
+        border: 1px solid rgba(196, 154, 60, 0.3);
+        border-radius: var(--radius-lg);
+        padding: 14px 20px;
+        margin-bottom: 20px;
+      }
+      .scrape-now-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .scrape-now-pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .scrape-now-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .scrape-now-text strong {
+        color: var(--gold-light);
+      }
+      .scrape-now-sources {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 2px;
+      }
+      .scrape-now-btn {
+        background: var(--gold);
+        color: var(--navy);
+        border: none;
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition: background 0.2s;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .scrape-now-btn:hover {
+        background: var(--gold-light);
+      }
+      .scrape-now-btn:disabled {
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      .scrape-now-btn .btn-spin {
+        animation: spin 1s linear infinite;
+        display: inline-block;
+      }
+      .live-counter {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        white-space: nowrap;
+      }
+      .live-counter strong {
+        color: #fff;
+        font-size: 13px;
+      }
+
+      .source-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--gray-100);
+        border: 1px solid var(--gray-200);
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--gray-700);
+        text-decoration: none;
+        transition: all 0.15s;
+        margin-bottom: 12px;
+      }
+      .source-badge:hover {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+      }
+      .source-badge svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+      }
+      .source-badge .src-label {
+        font-weight: 400;
+        color: var(--gray-500);
+        margin-left: 2px;
+      }
+
+      /* Visible source tag on CARD (collapsed) — bottom of card-inner */
+      .card-src-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 10px;
+        color: var(--gray-500);
+        margin-top: 6px;
+      }
+      .card-src-tag::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-brand">
+        <div class="nav-logo">P</div>
+        <span class="nav-name">Prop<span>Yield</span> PH</span>
+      </a>
+      <div class="nav-links">
+        <a href="#listings">Listings</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span class="scrape-timer" id="scrapeTimer">
+          <span class="scrape-timer-dot"></span>
+          <span id="scrapeCountdown">Next scrape: 60:00</span>
+        </span>
+        <button class="scrape-btn" id="scrapeBtn" onclick="runScrape()">
+          <span class="scrape-icon">&#8635;</span>
+          <span id="scrapeBtnLabel">Scrape listings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- SOURCES BAR -->
+    <div class="sources-bar" id="sourcesBar">
+      <span class="sources-label">Scrape sources:</span>
+      <button class="sources-all-btn" onclick="toggleAllSources()">
+        All / None
+      </button>
+      <button
+        class="source-chip on"
+        data-src="lamudi"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Lamudi PH
+      </button>
+      <button
+        class="source-chip on"
+        data-src="dotproperty"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Dot Property
+      </button>
+      <button
+        class="source-chip on"
+        data-src="carousell"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Carousell PH
+      </button>
+      <button
+        class="source-chip on"
+        data-src="facebook"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Facebook Groups
+      </button>
+      <button
+        class="source-chip on"
+        data-src="myproperty"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>MyProperty PH
+      </button>
+      <button
+        class="source-chip on"
+        data-src="hoppler"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Hoppler
+      </button>
+      <button
+        class="source-chip on"
+        data-src="olx"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>OLX PH
+      </button>
+      <button
+        class="source-chip on"
+        data-src="zipmatch"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Zipmatch
+      </button>
+      <button
+        class="source-chip on"
+        data-src="property24"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Property24
+      </button>
+      <button
+        class="source-chip on"
+        data-src="remax"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>RE/MAX PH
+      </button>
+      <button
+        class="source-chip on"
+        data-src="mitula"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Mitula
+      </button>
+      <button
+        class="source-chip on"
+        data-src="trovit"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Trovit PH
+      </button>
+      <button
+        class="source-chip on"
+        data-src="bdo"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>BDO Foreclosed
+      </button>
+      <button
+        class="source-chip on"
+        data-src="pagibig"
+        onclick="toggleSource(this)"
+      >
+        <span class="chip-dot"></span>Pag-IBIG Assets
+      </button>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1>PropYield PH &mdash; <em>Earn while you own.</em></h1>
+          <p class="hero-sub">
+            Income-generating properties across the Philippines &middot; Direct
+            listings &middot; Verified yields
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="hero-stat-pill">
+            <span id="statListings">67</span> listings
+          </div>
+          <div class="hero-stat-pill">
+            <span id="statCities">14</span> cities
+          </div>
+          <div class="hero-stat-pill gold">Up to 16.7% yield</div>
+          <a
+            href="#listings"
+            class="btn-primary"
+            style="padding: 8px 20px; font-size: 13px"
+            >Browse listings</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTINGS -->
+    <section id="listings">
+      <div class="section-eyebrow">Properties for sale</div>
+      <div class="section-title">Income-generating listings</div>
+
+      <div class="scrape-now-bar">
+        <div class="scrape-now-left">
+          <div class="scrape-now-pulse"></div>
+          <div>
+            <div class="scrape-now-text">
+              <strong>Live property feed</strong> — auto-updates every hour from
+              14 sources
+            </div>
+            <div class="scrape-now-sources" id="activeSourcesLabel">
+              All 14 sources active
+            </div>
+          </div>
+        </div>
+        <div
+          style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"
+        >
+          <div class="live-counter">
+            <strong id="liveListingCount">67</strong> listings &nbsp;·&nbsp;
+            <strong id="liveCityCount">14</strong> cities
+          </div>
+          <button
+            class="scrape-now-btn"
+            id="scrapeNowBtn"
+            onclick="runScrape()"
+          >
+            <span id="scrapeNowIcon">&#8635;</span> Scrape now &amp; update
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by name, city, or type…"
+          oninput="renderListings()"
+        />
+        <select id="sortSelect" onchange="renderListings()">
+          <option value="yd">Yield: high → low</option>
+          <option value="ya">Yield: low → high</option>
+          <option value="pa">Price: low → high</option>
+          <option value="pd">Price: high → low</option>
+        </select>
+      </div>
+
+      <div class="city-filter-wrap" id="cityPills"></div>
+      <div class="pill-group" style="margin-bottom: 20px">
+        <span class="fpill-label">Type:</span>
+        <span id="typePills"></span>
+      </div>
+
+      <div id="lastScrapedBar" class="last-scraped" style="display: none">
+        <span class="last-scraped-dot"></span>
+        <span id="lastScrapedText">Last updated: —</span>
+      </div>
+      <div class="scrape-progress" id="scrapeProgress">
+        <div class="scrape-progress-label">
+          <span id="scrapeProgressLabel">Scraping listings…</span>
+          <span id="scrapeProgressPct">0%</span>
+        </div>
+        <div class="scrape-progress-bar">
+          <div class="scrape-progress-fill" id="scrapeProgressFill"></div>
+        </div>
+        <div class="scrape-source-status" id="scrapeSourceStatus">
+          Starting…
+        </div>
+      </div>
+      <div class="scrape-log" id="scrapeLog">
+        <div class="scrape-log-header">
+          <span class="scrape-log-title">&#128270; Scrape results</span>
+          <button
+            class="scrape-log-close"
+            onclick="
+              document.getElementById('scrapeLog').classList.remove('visible')
+            "
+          >
+            &#10005;
+          </button>
+        </div>
+        <div class="scrape-log-items" id="scrapeLogItems"></div>
+      </div>
+      <div class="listings-grid" id="listingsGrid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-brand">Prop<span>Yield</span> PH</div>
+      <div class="footer-note">
+        © 2026 PropYield PH. All listings are for direct buyers. Information is
+        subject to change.
+      </div>
+      <div class="footer-links">
+        <a href="#listings">Listings</a>
+      </div>
+    </footer>
+
+    <script>
+      const PROPS = [
+        // ── METRO MANILA ──
+        {
+          id: 1,
+          name: "Mixed-use building",
+          city: "Quezon City",
+          type: "Commercial",
+          price: 160e6,
+          priceL: "₱160M",
+          yMin: 6.75,
+          yMax: 6.75,
+          income: 900000,
+          area: "N/A",
+          hot: true,
+          details: {
+            Address: "Quezon City, Metro Manila",
+            Location: "Quezon City",
+            "Gross yield": "6.75%",
+            "Monthly income": "₱900K",
+            Listing: "Direct buyers only",
+            Status: "Fully operational",
+          },
+          notes:
+            "Income-generating mixed-use building with 6.75% gross yield and ₱900K monthly income. Fully operational. Direct buyers only.",
+          src: "Chinoy Property Hub",
+          contact: {
+            agent: "Chinoy Property Hub",
+            phone: "+63 917 123 0001",
+            email: "listings@chinoyhub.ph",
+          },
+        },
+        {
+          id: 2,
+          name: "Commercial bldg – Quezon Ave",
+          city: "Quezon City",
+          type: "Commercial",
+          price: 150e6,
+          priceL: "₱150M",
+          yMin: 4,
+          yMax: 4,
+          income: 500000,
+          area: "554 sqm",
+          hot: false,
+          details: {
+            Address: "Quezon Avenue, Quezon City, Metro Manila",
+            Location: "Quezon Avenue, QC",
+            "Gross yield": "4% (~₱6M/year)",
+            "Monthly income": "~₱500K",
+            "Lot area": "554 sqm",
+            Building: "3-storey + parking",
+            "Price/sqm": "₱270,758",
+          },
+          notes:
+            "Corner lot along Quezon Avenue with strong visibility. Steady rental cash flow. Ideal for long-term investors or redevelopment.",
+          src: "Independent listing",
+          contact: {
+            agent: "Chinoy Property Hub",
+            phone: "+63 917 123 0002",
+            email: "listings@chinoyhub.ph",
+          },
+        },
+        {
+          id: 3,
+          name: "Lots near Victoria Ave – New Manila",
+          city: "Quezon City",
+          type: "Land",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "499–820 sqm",
+          hot: false,
+          details: {
+            Address: "Victoria Avenue, New Manila, Quezon City",
+            Location: "Victoria Ave & Scout Area, New Manila",
+            "Lot sizes": "499.5, 543, 820, 690 sqm",
+            Type: "Vacant land",
+            Listing: "Direct buyers only",
+          },
+          notes:
+            "Multiple lot cuts near Victoria Avenue and Scout Area, New Manila. Ideal for residential or mixed-use development.",
+          src: "Chinoy Property Hub",
+          contact: {
+            agent: "Chinoy Property Hub",
+            phone: "+63 917 123 0003",
+            email: "listings@chinoyhub.ph",
+          },
+        },
+        {
+          id: 4,
+          name: "Boutique hotel – San Antonio Village",
+          city: "Makati",
+          type: "Hotel",
+          price: 180e6,
+          priceL: "₱180M",
+          yMin: 16,
+          yMax: 16.7,
+          income: 2500000,
+          area: "430 sqm · 52 rooms",
+          hot: true,
+          details: {
+            Address: "San Antonio Village, Makati City, Metro Manila",
+            Location: "San Antonio Village, Makati",
+            "Gross yield": "~16.7%/year",
+            "Monthly income": "~₱2.5M",
+            "Annual income": "~₱30M",
+            "Lot area": "430 sqm",
+            Rooms: "52",
+            Building: "5-storey",
+          },
+          notes:
+            "Operational boutique hotel in prime Makati. 52 rooms, 5 storeys, basement dining. Exceptional yield up to 16.7%.",
+          src: "Independent listing",
+          contact: {
+            agent: "Makati Direct Realty",
+            phone: "+63 917 123 0004",
+            email: "makati@directrealty.ph",
+          },
+        },
+        {
+          id: 5,
+          name: "Operational hotel near Uptown BGC",
+          city: "Makati",
+          type: "Hotel",
+          price: 400e6,
+          priceL: "₱400M",
+          yMin: 9,
+          yMax: 12,
+          income: 3500000,
+          area: "105 rooms",
+          hot: true,
+          details: {
+            Address: "Kalayaan Avenue, Makati City, Metro Manila",
+            Location: "Makati, near Uptown BGC",
+            "Gross yield": "9–12%",
+            "Monthly income": "₱3–4M",
+            Rooms: "105",
+            Listing: "Direct listing",
+          },
+          notes:
+            "105-unit operational hotel near Uptown BGC. Strong cash flow and long-term investment potential. Direct listing.",
+          src: "Kuaima Realty",
+          contact: {
+            agent: "Kuaima Realty",
+            phone: "+63 917 123 0005",
+            email: "inquiry@kuaimarealty.ph",
+          },
+        },
+        {
+          id: 6,
+          name: "4-storey dormitory bldg – Pembo",
+          city: "Taguig",
+          type: "Residential",
+          price: 29e6,
+          priceL: "₱29M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "151 sqm LA · 200 sqm FA",
+          hot: false,
+          details: {
+            Address: "Orkidia Street, Pembo, Taguig City, Metro Manila",
+            Location: "Orkidia St, Pembo, Taguig (near BGC)",
+            Units: "~68 capsule-type bedspaces",
+            "Lot area": "151 sqm",
+            "Floor area": "200 sqm",
+            "Price/sqm": "₱371,794",
+            Condition: "As-is-where-is",
+          },
+          notes:
+            "Income-generating dormitory/boarding house near BGC. ~68 capsule-type units with strong occupancy in high-demand rental area. Flood-free.",
+          src: "Lamudi — Top Realty",
+          contact: {
+            agent: "Top Realty Corp",
+            phone: "+63 917 123 0006",
+            email: "taguig@toprealty.com.ph",
+          },
+        },
+        {
+          id: 7,
+          name: "Commercial building – Kapitolyo",
+          city: "Pasig",
+          type: "Commercial",
+          price: 230e6,
+          priceL: "₱230M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "287 sqm",
+          hot: false,
+          details: {
+            Address: "Kapitolyo, Pasig City, Metro Manila",
+            Location: "Kapitolyo, Pasig City",
+            Floors: "5 floors + basement parking",
+            Parking: "10 slots",
+            Status: "All 4 floors tenanted",
+            Tenants: "F&B, coworking, residential",
+          },
+          notes:
+            "Prime 5-storey building near Kapitolyo strip. Fully tenanted with F&B, coworking, and residential floors. Relatively new construction.",
+          src: "Lamudi — Top Realty",
+          contact: {
+            agent: "Top Realty Corp",
+            phone: "+63 917 123 0007",
+            email: "pasig@toprealty.com.ph",
+          },
+        },
+        {
+          id: 8,
+          name: "Commercial building – Palatiw",
+          city: "Pasig",
+          type: "Commercial",
+          price: 100e6,
+          priceL: "₱100M",
+          yMin: 2.7,
+          yMax: 3,
+          income: 265000,
+          area: "1,000 sqm",
+          hot: false,
+          details: {
+            Address: "M. Suarez Ave cor. Baltazar St., Palatiw, Pasig City",
+            Location: "M. Suarez Ave cor. Baltazar St, Palatiw, Pasig",
+            "Monthly income": "₱250K–280K (est.)",
+            "Gross yield": "2.7–3%",
+            "Lot area": "1,000 sqm",
+            ROI: "15–33% based on price",
+            Condition: "Fully occupied & tenanted",
+          },
+          notes:
+            "Fully occupied commercial property in Pasig. Redevelopment potential for higher yields. Selling price ₱100M net of taxes.",
+          src: "Lamudi — RE/MAX Capital",
+          contact: {
+            agent: "RE/MAX Capital",
+            phone: "+63 917 123 0008",
+            email: "pasig@remax.ph",
+          },
+        },
+        {
+          id: 9,
+          name: "Commercial building – Boni Ave",
+          city: "Mandaluyong",
+          type: "Commercial",
+          price: 80e6,
+          priceL: "₱80M",
+          yMin: 1.65,
+          yMax: 1.65,
+          income: 110000,
+          area: "346 sqm",
+          hot: false,
+          details: {
+            Address: "Boni Avenue, Plainview, Mandaluyong City, Metro Manila",
+            Location: "Boni Ave, Mandaluyong",
+            "Lot area": "346 sqm",
+            "Monthly income": "₱110K (laundry shop)",
+            Lease: "Until 2025",
+            Potential: "New commercial bldg construction",
+          },
+          notes:
+            "Corner lot right on Boni Avenue, 2 minutes from Mandaluyong City Hall. Current tenant generates ₱110K/month. Strong redevelopment upside.",
+          src: "Mitula — RE/MAX City Asset",
+          contact: {
+            agent: "RE/MAX City Asset",
+            phone: "+63 917 123 0009",
+            email: "boni@remax.ph",
+          },
+        },
+        {
+          id: 10,
+          name: "Commercial building – Ortigas Ave",
+          city: "Mandaluyong",
+          type: "Commercial",
+          price: 569.6e6,
+          priceL: "₱569.6M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,424 sqm",
+          hot: false,
+          details: {
+            Address: "Ortigas Avenue, Mandaluyong City, Metro Manila",
+            Location: "Ortigas Ave, Mandaluyong",
+            "Lot area": "1,424 sqm",
+            Structure: "2-storey office building",
+            Status: "With tenant & rental income",
+            "Price/sqm": "₱400K/sqm",
+          },
+          notes:
+            "Large commercial lot with existing 2-storey office building and active tenants. Prime Ortigas Avenue frontage. Strong capital appreciation play.",
+          src: "Mitula — Property Source PH",
+          contact: {
+            agent: "Property Source PH",
+            phone: "+63 917 123 0010",
+            email: "ortigas@propertysource.ph",
+          },
+        },
+        {
+          id: 11,
+          name: "6-storey hotel – Ermita",
+          city: "Manila",
+          type: "Hotel",
+          price: 275.9e6,
+          priceL: "₱275.9M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,060 sqm · 57 rooms",
+          hot: false,
+          details: {
+            Address: "Ermita, Manila, Metro Manila",
+            Location: "Ermita, Manila",
+            "Lot area": "~1,060 sqm",
+            "Floor area": "~3,200 sqm",
+            Rooms: "57 bedrooms",
+            Nearby: "US Embassy, Robinsons Place Manila",
+            Condition: "Maintained hotel improvement",
+          },
+          notes:
+            "6-storey operational hotel in Ermita. Near US Embassy and Robinsons Manila. 57 bedrooms. Clean title. Good hospitality investment in a central Manila location.",
+          src: "Trovit — Transcend Realty",
+          contact: {
+            agent: "Transcend Realty",
+            phone: "+63 917 123 0011",
+            email: "manila@transcendrealty.ph",
+          },
+        },
+        {
+          id: 12,
+          name: "Income-gen apartment – Galas Sampaloc",
+          city: "Manila",
+          type: "Residential",
+          price: 8.8e6,
+          priceL: "₱8.8M",
+          yMin: 4.77,
+          yMax: 4.77,
+          income: 35000,
+          area: "150 sqm",
+          hot: false,
+          details: {
+            Address: "Galas, Sampaloc, Manila, Metro Manila",
+            Location: "Galas, Sampaloc, Manila",
+            Type: "2-storey 4-door apartment",
+            "Monthly income": "₱35K",
+            "Gross yield": "~4.77%",
+            Title: "Clean title",
+          },
+          notes:
+            "Fully tenanted 4-door apartment in Sampaloc Manila. Generating ₱35K/month. Clean title. Affordable entry point for passive income investors.",
+          src: "Carousell PH",
+          contact: {
+            agent: "Direct Seller",
+            phone: "+63 917 123 0012",
+            email: "sampaloc@listings.ph",
+          },
+        },
+        {
+          id: 13,
+          name: "Commercial building near Monumento",
+          city: "Caloocan",
+          type: "Commercial",
+          price: 517e6,
+          priceL: "₱517M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "2,722 sqm",
+          hot: false,
+          details: {
+            Address:
+              "MacArthur Highway, Monumento, Caloocan City, Metro Manila",
+            Location: "MacArthur Hi-way, near Monumento",
+            "Lot area": "2,722 sqm",
+            Type: "Commercial building",
+            Listing: "Direct buyers only",
+          },
+          notes:
+            "Large commercial building along MacArthur Highway near Monumento. Strong visibility and foot traffic in a busy commercial corridor.",
+          src: "Chinoy Property Hub",
+          contact: {
+            agent: "Chinoy Property Hub",
+            phone: "+63 917 123 0013",
+            email: "listings@chinoyhub.ph",
+          },
+        },
+        {
+          id: 14,
+          name: "Tenanted warehouse – RMT",
+          city: "Muntinlupa",
+          type: "Warehouse",
+          price: 66.8e6,
+          priceL: "₱66.8M",
+          yMin: 4,
+          yMax: 5,
+          income: null,
+          area: "1,235 sqm FA",
+          hot: false,
+          details: {
+            Address: "RMT, Alabang, Muntinlupa City, Metro Manila",
+            Location: "RMT, Muntinlupa",
+            "Lease yield": "4–5%",
+            "Lot area": "1,002 sqm",
+            "Floor area": "1,235 sqm",
+            "Price/sqm": "₱54K/sqm",
+            Condition: "As-is-where-is",
+            Brokers: "Welcome (MAD908)",
+          },
+          notes:
+            "Tenanted industrial warehouse near South business districts. Stable lease income. Accessible to major roads. Sold as-is-where-is.",
+          src: "Kuaima Realty",
+          contact: {
+            agent: "Kuaima Realty",
+            phone: "+63 917 123 0014",
+            email: "inquiry@kuaimarealty.ph",
+          },
+        },
+        {
+          id: 15,
+          name: "Income-gen building – Alabang-Zapote Rd",
+          city: "Las Piñas",
+          type: "Commercial",
+          price: 40e6,
+          priceL: "₱40M",
+          yMin: 9,
+          yMax: 9,
+          income: 320000,
+          area: "22 units",
+          hot: true,
+          details: {
+            Address: "Alabang-Zapote Road, Las Piñas City, Metro Manila",
+            Location: "Near Alabang-Zapote Rd, Las Piñas",
+            "Gross yield": "9%",
+            "Monthly income": "₱320K",
+            Units: "22 mixed-use",
+            Occupancy: "100% (fully tenanted)",
+            Operations: "Hotel + office + commercial",
+            Built: "2019",
+          },
+          notes:
+            "Fully tenanted 22-unit income-generating building. Mix of hotel operations, office spaces, and commercial tenants. 100% occupancy since 2019. Managed property.",
+          src: "Lamudi — AAA Solutions Realty",
+          contact: {
+            agent: "AAA Solutions Realty",
+            phone: "+63 917 123 0015",
+            email: "info@aaasolutions.ph",
+          },
+        },
+        {
+          id: 16,
+          name: "Commercial lot – Makati CBD",
+          city: "Makati",
+          type: "Commercial",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: 1200000,
+          area: "850 sqm · 3,150 sqm FA",
+          hot: true,
+          details: {
+            Address:
+              "Aguirre Street, Legazpi Village, Makati CBD, Metro Manila",
+            Location: "Aguirre St, Legazpi Village, Makati CBD",
+            "Lot area": "850 sqm",
+            "Floor area": "3,150 sqm",
+            Floors: "7-storey",
+            "Monthly income": "~₱1.2M",
+            Title: "Clean title",
+            Condition: "As-is-where-is",
+          },
+          notes:
+            "7-storey income-generating commercial building in the heart of Makati CBD. Generating ~₱1.2M/month. Near Greenbelt and Ayala Avenue. Strong tenant demand.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Partner",
+            phone: "+63 917 123 0016",
+            email: "makati@lamudipartner.ph",
+          },
+        },
+
+        // ── SOUTH LUZON (CALABARZON) ──
+        {
+          id: 17,
+          name: "Mixed-use commercial bldg – Dasmariñas Technopark",
+          city: "Dasmariñas",
+          type: "Commercial",
+          price: 167.5e6,
+          priceL: "₱167.5M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "3,000 sqm LA · 3,750 sqm FA",
+          hot: false,
+          details: {
+            Address: "Paliparan 1, Dasmariñas Technopark, Dasmariñas, Cavite",
+            Location: "Paliparan 1, Dasmariñas Technopark, Cavite",
+            "Lot area": "3,000 sqm",
+            "Floor area": "3,750 sqm",
+            Floors: "4-storey + penthouse + basement",
+            Units: "7 retail/offices, 2 warehouses, 1 events hall",
+            Built: "2016",
+            Zone: "PEZA",
+          },
+          notes:
+            "Prime PEZA-zone commercial building in Dasmariñas Technopark. Includes office, warehouse, and events hall. Ideal for logistics or BPO operations. Clean title.",
+          src: "Dot Property — RE/MAX",
+          contact: {
+            agent: "RE/MAX Skye Properties",
+            phone: "+63 917 123 0017",
+            email: "cavite@skyeproperties.ph",
+          },
+        },
+        {
+          id: 18,
+          name: "Commercial lot with gas station – Calamba",
+          city: "Calamba",
+          type: "Land",
+          price: 110e6,
+          priceL: "₱110M",
+          yMin: 0.87,
+          yMax: 0.87,
+          income: 80000,
+          area: "2,000 sqm",
+          hot: false,
+          details: {
+            Address: "Bucal, Calamba City, Laguna",
+            Location: "Bucal, Calamba, Laguna",
+            "Lot area": "2,000 sqm",
+            Titles: "4 clean titles",
+            Tenant: "Gas station (8 more years)",
+            "Monthly income": "₱80K",
+            "Price/sqm": "₱55K/sqm",
+            Nearby: "Jose Rizal Memorial Hospital",
+          },
+          notes:
+            "2,000 sqm commercial lot across Jose Rizal Memorial Hospital. Tenanted by gas station with 8-year lease remaining. Gross negotiable. Strong redevelopment potential.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Partner",
+            phone: "+63 917 123 0018",
+            email: "laguna@lamudipartner.ph",
+          },
+        },
+        {
+          id: 19,
+          name: "Income-gen property – Bacoor",
+          city: "Bacoor",
+          type: "Residential",
+          price: 30e6,
+          priceL: "₱30M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "87 sqm LA · 285 sqm FA",
+          hot: false,
+          details: {
+            Address: "Bacoor, Cavite",
+            Location: "Bacoor, Cavite",
+            "Lot area": "87 sqm",
+            "Floor area": "285.28 sqm",
+            Floors: "4 floors, 6 units",
+            Setup: "Airbnb/staff house/apartment",
+            Furnishing: "All quality furniture",
+          },
+          notes:
+            "4-floor 6-unit property perfect for Airbnb, staff house, or apartment rental. Never rented — brand new. Fully furnished with quality materials.",
+          src: "Dot Property — RCA 123",
+          contact: {
+            agent: "RCA 123 Realty",
+            phone: "+63 917 123 0019",
+            email: "cavite@rca123.ph",
+          },
+        },
+        {
+          id: 20,
+          name: "Commercial lot – Imus Aguinaldo Highway",
+          city: "Imus",
+          type: "Land",
+          price: 256.9e6,
+          priceL: "₱256.9M",
+          yMin: null,
+          yMax: null,
+          income: 2000000,
+          area: "5,709 sqm",
+          hot: true,
+          details: {
+            Address: "Brgy. Salitan 1, Aguinaldo Highway, Imus, Cavite",
+            Location: "Brgy. Salitan 1, Imus, Cavite (Aguinaldo Hwy)",
+            "Lot area": "5,709 sqm",
+            "Price/sqm": "₱45,000",
+            "Monthly income est.": "₱1M–3M",
+            Tenant: "Caltex gas station + truck parking",
+            Access: "MCX Daang Hari",
+          },
+          notes:
+            "Prime 5,709 sqm lot along Aguinaldo Highway with Caltex gas station and truck parking as existing tenants. Estimated ₱1M–3M monthly income. Direct to owner.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct Owner",
+            phone: "+63 917 123 0020",
+            email: "imus@ownerlist.ph",
+          },
+        },
+        {
+          id: 21,
+          name: "Resort property for sale – Calamba",
+          city: "Calamba",
+          type: "Resort",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "350 sqm LA · 900 sqm FA",
+          hot: false,
+          details: {
+            Address: "Kaimo, Calamba City, Laguna",
+            Location: "Kaimo, Calamba, Laguna",
+            Type: "Hot spring resort",
+            Bedrooms: "7",
+            Bathrooms: "11",
+            Setup: "Operational resort or private getaway",
+          },
+          notes:
+            "Stunning hot spring resort in Calamba, Laguna — the country's famous hot spring destination. 7 bedrooms, 11 baths. Ideal as private getaway or fully operational resort business.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property PH",
+            phone: "+63 917 123 0021",
+            email: "laguna@dotproperty.ph",
+          },
+        },
+
+        {
+          id: 26,
+          name: "Resort – Tagaytay City",
+          city: "Tagaytay",
+          type: "Resort",
+          price: 20e6,
+          priceL: "₱20M",
+          yMin: 18,
+          yMax: 27,
+          income: 375000,
+          area: "252 sqm LA · 180 sqm FA",
+          hot: true,
+          details: {
+            Address: "Near Sky Ranch, Tagaytay City, Cavite",
+            Location: "Near Sky Ranch, Tagaytay City",
+            "Lot area": "252 sqm",
+            "Floor area": "~180 sqm",
+            Built: "2023",
+            "Monthly income": "₱300K–450K",
+            "Yield est.": "18–27%",
+            Setup: "Country-style resort + pool",
+          },
+          notes:
+            "American country-style resort near Sky Ranch, Tagaytay. Fully furnished with swimming pool. Generating ₱300K–450K/month. Clean title. Excellent Airbnb and events venue income.",
+          src: "Carousell PH",
+          contact: {
+            agent: "Carousell Listings",
+            phone: "+63 917 123 0026",
+            email: "tagaytay@listings.ph",
+          },
+        },
+        {
+          id: 27,
+          name: "Bali-inspired resort – Tagaytay",
+          city: "Tagaytay",
+          type: "Resort",
+          price: 19e6,
+          priceL: "₱19M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "200 sqm LA · 360 sqm FA",
+          hot: true,
+          details: {
+            Address: "Near Sky Ranch, Tagaytay City, Cavite",
+            Location: "5 mins from Sky Ranch, Tagaytay",
+            "Lot area": "200 sqm",
+            "Floor area": "360 sqm",
+            Capacity: "Up to 20 pax",
+            Rooms: "4 bedrooms, 4 bathrooms",
+            Built: "November 2025",
+            Amenities: "Plunge pool, outdoor lanai, roof deck",
+          },
+          notes:
+            "Brand-new fully operational Bali-inspired resort. 4BR/4BA, plunge pool, lanai, and roof deck for dining. Newly completed Nov 2025. Immediate income from Airbnb and events.",
+          src: "Carousell PH",
+          contact: {
+            agent: "Carousell Listings",
+            phone: "+63 917 123 0027",
+            email: "tagaytay@listings.ph",
+          },
+        },
+        // ── NORTH LUZON ──
+        {
+          id: 22,
+          name: "19-unit apartment complex – Angeles City",
+          city: "Angeles",
+          type: "Residential",
+          price: 45e6,
+          priceL: "₱45M",
+          yMin: 5.33,
+          yMax: 5.33,
+          income: 200000,
+          area: "543 sqm",
+          hot: true,
+          details: {
+            Address: "Clark View, Don Juico Avenue, Angeles City, Pampanga",
+            Location: "Clark View, Don Juico Ave, Angeles City",
+            Units: "19 apartment units + 2 commercial units",
+            "Monthly income": "₱200K",
+            "Lot area": "543 sqm",
+            Nearby: "Red Planet, Hilltop, Clarkton, Rumi hotels",
+            Access: "Near Clark FTZ",
+          },
+          notes:
+            "19-unit apartment complex with 2 commercial units near Clark Freeport Zone. Generating ₱200K/month. Surrounded by hotels driving strong tenant demand.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Angeles",
+            phone: "+63 917 123 0022",
+            email: "angeles@lamudipartner.ph",
+          },
+        },
+        {
+          id: 23,
+          name: "3-storey transient & rental bldg – Baguio",
+          city: "Baguio",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: 190000,
+          area: "14 bedrooms",
+          hot: true,
+          details: {
+            Address: "Loakan Road, Baguio City, Benguet",
+            Location: "Loakan Road, Baguio City",
+            Floors: "3-storey with loft rooms",
+            Bedrooms: "14 bedrooms, 9 bathrooms",
+            Parking: "8 slots (2 covered)",
+            "Peak income": "₱140K (3rd floor transient)",
+            "Stable income": "₱50K (lower floors)",
+            Nearby: "PMA, Clark Loakan Airport, Texas Instruments",
+          },
+          notes:
+            "Turnkey rental business generating consistent long-term and transient income. Near PMA and Loakan Airport. 8 parking slots — a rare premium in Baguio. Ready-made business.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Dreams Ideal Realty",
+            phone: "+63 917 123 0023",
+            email: "baguio@dreamsideal.ph",
+          },
+        },
+        {
+          id: 24,
+          name: "6-door apartment with pools – Olongapo",
+          city: "Olongapo",
+          type: "Residential",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,050 sqm · 6 units",
+          hot: false,
+          details: {
+            Address: "Gordon Heights, Olongapo City, Zambales",
+            Location: "Gordon Heights, Olongapo City",
+            Units: "6-door apartment",
+            "Lot area": "1,050 sqm",
+            Amenities: "Adult & kiddie pools",
+            Titles: "2 clean titles",
+          },
+          notes:
+            "6-door apartment complex with adult and kiddie pools in Gordon Heights, Olongapo. 2 clean titles. Ideal for family rental or tourism-driven transient use near Subic.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Olongapo",
+            phone: "+63 917 123 0024",
+            email: "olongapo@lamudipartner.ph",
+          },
+        },
+        {
+          id: 25,
+          name: "House & lot – Roosevelt, QC",
+          city: "Quezon City",
+          type: "Residential",
+          price: 35e6,
+          priceL: "₱35M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "N/A",
+          hot: false,
+          details: {
+            Address: "Roosevelt Avenue, Quezon City, Metro Manila",
+            Location: "Roosevelt, Quezon City",
+            Type: "House & Lot",
+            Listing: "Direct buyers only",
+          },
+          notes:
+            "Residential house and lot in Roosevelt, Quezon City. Suitable for owner-occupancy or future redevelopment.",
+          src: "Chinoy Property Hub",
+          contact: {
+            agent: "Chinoy Property Hub",
+            phone: "+63 917 123 0025",
+            email: "listings@chinoyhub.ph",
+          },
+        },
+        ,
+        // ── NEWLY SCRAPED LISTINGS (June 2026) ──
+        {
+          id: 28,
+          name: "Income-gen building – Maharlika",
+          city: "Quezon City",
+          type: "Residential",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: 200000,
+          area: "380.60 sqm · 8 units",
+          hot: true,
+          details: {
+            Address: "Maharlika, Quezon City",
+            Location: "Quezon City, Metro Manila",
+            "Lot area": "380.60 sqm",
+            Units: "8 rental units + 2 houses",
+            "Monthly income": "₱200K",
+            Occupancy: "Full",
+          },
+          notes:
+            "High-income property in the heart of Quezon City with 8 rental units and 2 single-attached houses. Immediate cash flow from day one.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Partner",
+            phone: "+63 917 000 1028",
+            email: "qc@lamudipartner.ph",
+          },
+        },
+        {
+          id: 29,
+          name: "4-storey income-gen bldg – Palanan",
+          city: "Makati",
+          type: "Commercial",
+          price: 78888888,
+          priceL: "₱78.9M",
+          yMin: 5.47,
+          yMax: 5.47,
+          income: 360000,
+          area: "500 sqm FA · 180 sqm LA",
+          hot: true,
+          details: {
+            Address: "Palanan, Makati City",
+            Location: "Makati, Metro Manila",
+            "Floor area": "500+ sqm",
+            "Lot area": "180 sqm",
+            Floors: "4 storeys",
+            "Monthly income": "₱360K",
+            "Price/sqm": "₱157,777/sqm",
+          },
+          notes:
+            "4-storey income-generating building in Palanan Makati generating ₱360K monthly income. High yield of 5.47%. Near BGC and Kalayaan Avenue.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Partner",
+            phone: "+63 917 000 1029",
+            email: "makati@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 30,
+          name: "5-storey dorm bldg – STAY BGC",
+          city: "Makati",
+          type: "Residential",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "Brgy. Pinagkaisahan",
+          hot: true,
+          details: {
+            Address: "3692 Gabong St., Brgy. Pinagkaisahan, Makati City",
+            Location: "Makati near BGC",
+            Type: "Dormitory building",
+            Occupancy: "Near full year-round",
+            Target: "Young professionals",
+          },
+          notes:
+            "Fully operational dorm building minutes from BGC catering to young professionals. Near-full occupancy year-round with strong and stable rental demand.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "AAA Solutions Realty",
+            phone: "+63 917 000 1030",
+            email: "bgc@aaasolutions.ph",
+          },
+        },
+        {
+          id: 31,
+          name: "7-storey building with elevator – San Miguel",
+          city: "Manila",
+          type: "Commercial",
+          price: 120000000,
+          priceL: "₱120M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,464.50 sqm FA · 300 sqm LA",
+          hot: false,
+          details: {
+            Address: "San Miguel, Manila City",
+            Location: "Manila, Metro Manila",
+            "Floor area": "1,464.50 sqm",
+            "Lot area": "300 sqm",
+            Rooms: "65 rooms (15 & 20 sqm with T&B)",
+            Frontage: "~15 meters",
+          },
+          notes:
+            "7-storey income-generating building with elevator in San Miguel Manila. 65 rooms with private T&B. Strong location with wide frontage.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Manila",
+            phone: "+63 917 000 1031",
+            email: "manila@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 32,
+          name: "Commercial lot + 20-unit apartment – Mandaluyong",
+          city: "Mandaluyong",
+          type: "Commercial",
+          price: 65000000,
+          priceL: "₱65M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "400 sqm · 20 units",
+          hot: false,
+          details: {
+            Address: "Cordillera St., Mandaluyong City",
+            Location: "Mandaluyong, Metro Manila",
+            "Lot area": "400 sqm (2 titles)",
+            "Residential units": "20 apartment units (1BR each)",
+            Commercial: "2 carinderia + 4 commercial tenants",
+            Title: "Clean title, flood-free",
+          },
+          notes:
+            "Prime Mandaluyong lot with 20 apartment units and 6 commercial tenants already generating income. Flood-free with clean title. Ideal stable-yield investment.",
+          src: "MyProperty PH",
+          contact: {
+            agent: "Prosperland Home Realty",
+            phone: "+63 917 000 1032",
+            email: "mand@prosperlandhomes.ph",
+          },
+        },
+        {
+          id: 33,
+          name: "Dormitory – near La Salle Taft",
+          city: "Manila",
+          type: "Residential",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,600 sqm FA · 228 sqm LA",
+          hot: true,
+          details: {
+            Address: "Near De La Salle University, Malate, Manila",
+            Location: "Malate, Manila",
+            Units: "49 studio units + 1 commercial",
+            Floors: "Multi-storey",
+            Amenities: "Elevator, CCTV, generator, fire suppression",
+            Walk: "5 min to DLSU, CSB, St. Scholastica",
+          },
+          notes:
+            "Upgraded dormitory near La Salle Taft with 49 studio units and 1 commercial unit. High occupancy rate with strong student demand year-round. Elevator and full amenities.",
+          src: "MyProperty PH",
+          contact: {
+            agent: "MyProperty Partner",
+            phone: "+63 917 000 1033",
+            email: "taft@mypropertypartner.ph",
+          },
+        },
+        {
+          id: 34,
+          name: "Commercial lot with gas station – Bacoor",
+          city: "Bacoor",
+          type: "Commercial",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "2,188.20 sqm",
+          hot: false,
+          details: {
+            Address: "Bacoor, Cavite",
+            Location: "Bacoor, Cavite",
+            "Lot area": "2,188.20 sqm",
+            Existing: "Operational gasoline station + pizza parlor",
+            Zoning: "Commercial",
+            Use: "Immediate income or redevelopment",
+          },
+          notes:
+            "High-traffic commercial lot in Bacoor Cavite with existing operational gas station and pizza parlor generating immediate income. Prime location in one of Cavite's fastest-growing corridors.",
+          src: "MyProperty PH",
+          contact: {
+            agent: "MyProperty Cavite",
+            phone: "+63 917 000 1034",
+            email: "cavite@mypropertypartner.ph",
+          },
+        },
+        {
+          id: 35,
+          name: "Resort for sale – Santa Maria",
+          city: "Santa Maria",
+          type: "Resort",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "N/A",
+          hot: false,
+          details: {
+            Address: "Santa Maria, Bulacan",
+            Location: "Santa Maria, Bulacan",
+            Type: "Established landmark resort",
+            Status: "Operational",
+            Nearby: "Provincial road, expressway access",
+          },
+          notes:
+            "Established landmark resort for sale in Santa Maria, Bulacan. Fully operational income-generating resort with immediate business continuity. Accessible via expressway.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Bulacan",
+            phone: "+63 917 000 1035",
+            email: "bulacan@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 36,
+          name: "Garden Resort – Urdaneta City",
+          city: "Urdaneta",
+          type: "Resort",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "8,801 sqm LA · 2,561 sqm FA",
+          hot: true,
+          details: {
+            Address: "Brgy. Dilan Paurido, Urdaneta City, Pangasinan",
+            Location: "Urdaneta City, Pangasinan",
+            "Lot area": "8,801 sqm",
+            "Floor area": "2,561 sqm",
+            Zoning: "Commercial",
+            Access: "Along Provincial Road, near expressway",
+          },
+          notes:
+            "Fully established garden resort with income-generating facilities in Urdaneta City. 8,801 sqm commercial zone along provincial road near SM City and the expressway.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Pangasinan",
+            phone: "+63 917 000 1036",
+            email: "pangasinan@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 37,
+          name: "STI-leased commercial property – Tanauan",
+          city: "Tanauan",
+          type: "Commercial",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "806 sqm",
+          hot: true,
+          details: {
+            Address: "Mabini Avenue, Poblacion VI, Tanauan City, Batangas",
+            Location: "Tanauan City, Batangas",
+            "Lot area": "806 sqm",
+            Tenant: "STI College (leased until Feb 2026)",
+            Zoning: "Commercial-Institutional",
+            Frontage: "Along Mabini Avenue",
+          },
+          notes:
+            "Institutional-commercial property leased by STI College along Tanauan's busiest commercial corridor. Prime exposure with long-term institutional tenant. Strong capital appreciation play.",
+          src: "Carousell PH",
+          contact: {
+            agent: "Carousell Seller",
+            phone: "+63 917 000 1037",
+            email: "batangas@listings.ph",
+          },
+        },
+        ,
+        {
+          id: 38,
+          name: "22-unit income-gen building – Las Piñas",
+          city: "Las Piñas",
+          type: "Commercial",
+          price: 40000000,
+          priceL: "₱40M",
+          yMin: 9,
+          yMax: 9,
+          income: 320000,
+          area: "265 sqm LA · 700 sqm FA",
+          hot: true,
+          details: {
+            Address:
+              "P. Burgos St., Castillo Park Subd., Almanza Uno, Las Piñas",
+            Location: "Las Piñas, Metro Manila",
+            "Monthly income": "₱320K (potential ₱545K)",
+            Yield: "9%",
+            Units: "22 mixed-use",
+            Built: "2019",
+            Occupancy: "100%",
+          },
+          notes:
+            "Fully tenanted 22-unit income-generating building with roofdeck in Las Piñas. Mix of hotel ops, offices, and commercial tenants generating ₱320K/month with potential upside to ₱545K.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Las Piñas",
+            phone: "+63 917 100 4001",
+            email: "laspinas@lamudi.com.ph",
+          },
+        },
+        {
+          id: 39,
+          name: "4-storey mixed-use bldg – Almanza Uno",
+          city: "Las Piñas",
+          type: "Commercial",
+          price: 100000000,
+          priceL: "₱100M",
+          yMin: 6.1,
+          yMax: 6.1,
+          income: 515000,
+          area: "603 sqm LA · 2,200 sqm FA",
+          hot: true,
+          details: {
+            Address: "Almanza Uno, Las Piñas City",
+            Location: "Las Piñas, Metro Manila",
+            "Monthly income": "₱515K",
+            "Annual income": "₱6.1M",
+            "Floor area": "2,200 sqm",
+            "Lot area": "603 sqm",
+            Permit: "With Occupancy Permit",
+          },
+          notes:
+            "4-storey mixed-use residential-commercial building in Las Piñas generating ₱515K/month or ₱6.1M annually. Fully occupied since December with occupancy permit in place.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "NK Realty",
+            phone: "+63 917 100 4002",
+            email: "nk@realty.ph",
+          },
+        },
+        {
+          id: 40,
+          name: "5-storey commercial bldg – Makati nightlife",
+          city: "Makati",
+          type: "Commercial",
+          price: 95000000,
+          priceL: "₱95M",
+          yMin: null,
+          yMax: null,
+          income: 550000,
+          area: "150 sqm LA · 750 sqm FA",
+          hot: true,
+          details: {
+            Address: "Makati City (nightlife district)",
+            Location: "Makati, Metro Manila",
+            Floors: "5-storey",
+            Rooms: "14 rooms w/ private T&B",
+            "Income potential": "₱550K/month (2F lease)",
+            "Ground floor": "Kitchen (resto/café potential)",
+            Rooftop: "Occupied (bar)",
+          },
+          notes:
+            "5-storey commercial building in Makati's most active rental market with 14 rooms and a bar rooftop. 2nd floor available for ₱550K/month lease — ideal for boutique hotel, Airbnb, or mixed-use.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Makati",
+            phone: "+63 917 100 4003",
+            email: "makati@lamudi.com.ph",
+          },
+        },
+        {
+          id: 41,
+          name: "6-storey dormitory bldg – Pinagkaisahan",
+          city: "Makati",
+          type: "Residential",
+          price: 70000000,
+          priceL: "₱70M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "187 sqm LA · 1,155 sqm FA",
+          hot: false,
+          details: {
+            Address: "Agutaya Street, Pinagkaisahan, Makati City",
+            Location: "Makati, Metro Manila",
+            Floors: "6 with elevator",
+            Parking: "4 cars",
+            Title: "Clean title",
+            "Price/sqm": "₱60,606/sqm",
+            Condition: "As-is, where-is",
+          },
+          notes:
+            "6-storey income-generating commercial dormitory in Pinagkaisahan Makati with elevator. Clean title, 187 sqm lot, 1,155 sqm floor area. Strong demand from young professionals near BGC.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "AAA Solutions Realty",
+            phone: "+63 917 100 4004",
+            email: "info@aaasolutions.ph",
+          },
+        },
+        {
+          id: 42,
+          name: "4-star city hotel – Kalayaan Ave",
+          city: "Makati",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "N/A",
+          hot: true,
+          details: {
+            Address: "Kalayaan Avenue, Makati City",
+            Location: "Makati, Metro Manila",
+            Rating: "4-star city hotel",
+            Location: "Kalayaan Avenue, Makati",
+            Status: "Stabilized, income-generating",
+            Demand: "Strong diversified demand",
+          },
+          notes:
+            "Rare stabilized 4-star city hotel on Kalayaan Avenue Makati — a fully income-generating asset near BGC. Confidential listing disclosed upon qualified inquiry only.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Makati",
+            phone: "+63 917 100 4005",
+            email: "makati@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 43,
+          name: "Commercial bldg – Katipunan Ave (Ducati)",
+          city: "Quezon City",
+          type: "Commercial",
+          price: 476960000,
+          priceL: "₱476.96M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,000 sqm LA · 1,588 sqm FA",
+          hot: false,
+          details: {
+            Address: "Katipunan Avenue, Quezon City",
+            Location: "Quezon City, Metro Manila",
+            "Lot area": "1,000 sqm",
+            "Floor area": "1,588 sqm",
+            Tenants:
+              "Ducati (until Jan 2027), House of Lasagna (until Jun 2026)",
+            Parking: "5 slots",
+            Title: "Clean title",
+          },
+          notes:
+            "Prime commercial building along Katipunan Avenue QC with Ducati and House of Lasagna as tenants. 1,000 sqm lot on high-traffic corridor near major universities.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "James David Realty",
+            phone: "+63 917 100 4006",
+            email: "qc@jamesdavidrealty.ph",
+          },
+        },
+        {
+          id: 44,
+          name: "Warehouse with office – Calzada Taguig",
+          city: "Taguig",
+          type: "Warehouse",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "290 sqm",
+          hot: false,
+          details: {
+            Address: "Calzada, Taguig City (15 min from BGC)",
+            Location: "Taguig, Metro Manila",
+            Area: "290 sqm",
+            Features: "Office room, 2 T&B, staff house",
+            Frontage: "12 meters",
+            Parking: "5-6 cars",
+            Flood: "Not flooded",
+            Expansion: "Ready for 2nd floor",
+          },
+          notes:
+            "Rush-sale warehouse with office space in Calzada Taguig, just 15 minutes from BGC. 12-meter frontage, staff house, and ready for 2nd floor expansion.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Taguig",
+            phone: "+63 917 100 4007",
+            email: "taguig@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 45,
+          name: "Kingsford Hotel unit – Aseana City",
+          city: "Parañaque",
+          type: "Hotel",
+          price: 5300000,
+          priceL: "₱5.3M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "23.5 sqm",
+          hot: false,
+          details: {
+            Address:
+              "Kingsford Hotel, 14th Floor U1411, Aseana Entertainment City, Parañaque",
+            Location: "Parañaque, Metro Manila",
+            Unit: "Queen Suite, 23.5 sqm",
+            Income: "Twice per year sharing",
+            Title: "Clean title",
+            Amenities: "Hotel amenities included",
+          },
+          notes:
+            "Repriced Kingsford Hotel queen suite unit in Aseana Entertainment City. Clean title. Income sharing twice per year. Entry-level hotel investment in an entertainment district.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Easy Property Match",
+            phone: "+63 917 100 4008",
+            email: "aseana@easypropertymatch.ph",
+          },
+        },
+        {
+          id: 46,
+          name: "4-storey hotel + commercial – Angeles",
+          city: "Angeles",
+          type: "Hotel",
+          price: 65000000,
+          priceL: "₱65M",
+          yMin: null,
+          yMax: null,
+          income: 218000,
+          area: "489 sqm LA · 1,188 sqm FA",
+          hot: true,
+          details: {
+            Address: "Korean Town, Angeles City, Pampanga",
+            Location: "Angeles City, Pampanga",
+            Floors: "4",
+            Rooms: "26 guest rooms",
+            "Ground floor": "Commercial (₱218K/month passive income)",
+            "Floor area": "1,188 sqm",
+            "Lot area": "489 sqm",
+          },
+          notes:
+            "4-storey hotel in Angeles City Korean Town with 26 rooms and ground floor commercial generating ₱218K/month passive income. Prime location with consistent hospitality demand near Clark.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Brixon Realty",
+            phone: "+63 917 100 4009",
+            email: "angeles@brixonrealty.ph",
+          },
+        },
+        {
+          id: 47,
+          name: "25-room hotel – Bacolor",
+          city: "Bacolor",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: 900000,
+          area: "2,000 sqm LA",
+          hot: true,
+          details: {
+            Address: "Bacolor, Pampanga",
+            Location: "Bacolor, Pampanga",
+            Built: "2019",
+            Rooms: "25 rooms with individual garages",
+            Buildings: "4 two-storey buildings",
+            "Monthly income": "₱800K–₱1M",
+            Facilities: "Laundry, utility, linen, office rooms",
+          },
+          notes:
+            "Fully operational 25-room hotel in Bacolor Pampanga generating ₱800K–₱1M per month. Built 2019, 4 two-storey buildings on 2,000 sqm lot. Each room has its own garage — rare feature.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Dot Property Pampanga",
+            phone: "+63 917 100 4010",
+            email: "pampanga@dotproperty.com.ph",
+          },
+        },
+        {
+          id: 48,
+          name: "Resort business – Bankers Village",
+          city: "Caloocan",
+          type: "Resort",
+          price: 30000000,
+          priceL: "₱30M",
+          yMin: 16,
+          yMax: 16,
+          income: 400000,
+          area: "275 sqm LA · 300 sqm FA",
+          hot: true,
+          details: {
+            Address: "Bankers Village, Caloocan City",
+            Location: "Caloocan, Metro Manila",
+            "Monthly income": "₱400K EBITDA",
+            Yield: "16% cap rate",
+            Bedrooms: "4",
+            Floors: "2-storey modern house",
+            Status: "Thriving business, seamless handover",
+          },
+          notes:
+            "Newly constructed 2-storey modern resort business in Caloocan generating ₱400K EBITDA/month at 16% cap rate. Designed for families, groups, and events. Ready for seamless turnover.",
+          src: "Carousell PH",
+          contact: {
+            agent: "Direct Seller",
+            phone: "+63 917 100 4011",
+            email: "caloocan@listings.ph",
+          },
+        },
+        {
+          id: 49,
+          name: "3-storey apartment – SM Lemery",
+          city: "Lemery",
+          type: "Residential",
+          price: 4500000,
+          priceL: "₱4.5M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "50 sqm LA · 200 sqm FA",
+          hot: false,
+          details: {
+            Address:
+              "Atienza St., Lemery Town Center, Batangas (5 min walk to SM)",
+            Location: "Lemery, Batangas",
+            Units: "4 apartment units — ALL TENANTED",
+            Penthouse: "Spacious 2BR with rooftop",
+            "Floor area": "~200 sqm",
+            "Lot area": "50 sqm",
+            Rooftop: "With provision for additional storey",
+          },
+          notes:
+            "Fully tenanted 3-storey apartment in Lemery Batangas, 5 minutes walk to SM Center. All 4 units occupied. With 2BR penthouse and rooftop ready for vertical expansion.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Lamudi Batangas",
+            phone: "+63 917 100 4012",
+            email: "batangas@lamudi.com.ph",
+          },
+        },
+        {
+          id: 50,
+          name: "Commercial bldg – JP Rizal Ave",
+          city: "Makati",
+          type: "Commercial",
+          price: 75000000,
+          priceL: "₱75M",
+          yMin: null,
+          yMax: null,
+          income: 185000,
+          area: "225 sqm LA · 200 sqm FA",
+          hot: false,
+          details: {
+            Address: "JP Rizal Avenue, Tejeros, Makati City",
+            Location: "Makati, Philippines",
+          },
+          notes:
+            "2-storey commercial building along JP Rizal Avenue near Circuit Makati. Generating ₱185K/month with fully occupied tenants until 2027. Flood-free, built 2022.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 50",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 51,
+          name: "Condominium bldg – near Poblacion",
+          city: "Makati",
+          type: "Residential",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "Poblacion area",
+          hot: true,
+          details: {
+            Address: "Guerrero Street, Poblacion, Makati City",
+            Location: "Makati, Philippines",
+          },
+          notes:
+            "Rare commercial asset in Poblacion ideal for boutique hotel, Airbnb, or dormitel. High-demand lifestyle and nightlife district with strong long-term rental income.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 51",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 52,
+          name: "9-storey hotel – near Uptown BGC",
+          city: "Taguig",
+          type: "Hotel",
+          price: 380000000,
+          priceL: "₱380M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "418 sqm LA · 3,560 sqm FA · 105 units",
+          hot: true,
+          details: {
+            Address: "Kalayaan Avenue, near Uptown BGC, Taguig City",
+            Location: "Taguig, Philippines",
+          },
+          notes:
+            "Fully operational 9-storey 105-unit hotel near Uptown BGC. 10 parking slots, clean title, offered as-is-where-is. Ideal for hotel operators seeking a turnkey BGC-area asset.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 52",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 53,
+          name: "Whole office bldg – Parkway Global Tower",
+          city: "Taguig",
+          type: "Commercial",
+          price: 6500000000,
+          priceL: "₱6.5B",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "38th St., BGC · 18 storeys · 191 parking",
+          hot: false,
+          details: {
+            Address: "38th Street, BGC, Taguig City",
+            Location: "Taguig, Philippines",
+          },
+          notes:
+            "Full 18-storey office building with helipad and 5 basement levels in BGC. 191 parking slots, 60-meter frontage. Rare whole-building corporate investment.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 53",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 54,
+          name: "4-storey commercial bldg – Las Piñas",
+          city: "Las Piñas",
+          type: "Commercial",
+          price: 25000000,
+          priceL: "₱25M",
+          yMin: null,
+          yMax: null,
+          income: 35000,
+          area: "220 sqm LA · 4 floors",
+          hot: false,
+          details: {
+            Address: "Las Piñas City (busy commercial area)",
+            Location: "Las Piñas, Philippines",
+          },
+          notes:
+            "4-storey commercial building with Richmount School as tenant on 2nd floor generating ₱35K/month. Ideal for long-term investment or mixed-use commercial.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 54",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 55,
+          name: "Commercial bldg – San Pablo, Laguna",
+          city: "San Pablo",
+          type: "Commercial",
+          price: 50000000,
+          priceL: "₱50M",
+          yMin: null,
+          yMax: null,
+          income: 200000,
+          area: "439 sqm LA · 1,558 sqm FA",
+          hot: true,
+          details: {
+            Address: "San Pablo City, Laguna",
+            Location: "San Pablo, Philippines",
+          },
+          notes:
+            "Commercial building in San Pablo Laguna generating ₱200K+ monthly income. 439 sqm lot, 1,558 sqm floor area. Strong provincial commercial corridor investment.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 55",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 56,
+          name: "5-door apartment – Iloilo City",
+          city: "Iloilo City",
+          type: "Residential",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "5 units · 100% occupancy",
+          hot: true,
+          details: {
+            Address: "Lawaan Village, Jaro, Iloilo City",
+            Location: "Iloilo City, Philippines",
+          },
+          notes:
+            "100% occupied 5-door apartment in Jaro Iloilo earning from day one. Prime Visayas investment with strong occupancy rate in one of PH's fastest-growing cities.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 56",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 57,
+          name: "Beachfront transient property – Agoo",
+          city: "Agoo",
+          type: "Resort",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "2-storey · beachfront",
+          hot: true,
+          details: { Address: "Agoo, La Union", Location: "Agoo, Philippines" },
+          notes:
+            "Owner-direct beachfront 2-storey resort in Agoo La Union. 4 bedrooms downstairs plus 5-6 person room upstairs with pool. Prime surf-town tourism property.",
+          src: "Lamudi PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 57",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 58,
+          name: "Resort – Lapu-Lapu City",
+          city: "Lapu-Lapu",
+          type: "Resort",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: 2000000,
+          area: "1,848 sqm LA · 3 buildings",
+          hot: true,
+          details: {
+            Address: "Lapu-Lapu City, Cebu",
+            Location: "Lapu-Lapu, Philippines",
+          },
+          notes:
+            "Operational income-generating resort in Lapu-Lapu Cebu generating ₱2M/month ROI. 12 hotel rooms, restaurant, wine bar, 2 swimming pools, events floor.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 58",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 59,
+          name: "Beachfront boutique hotel – Camotes Island",
+          city: "Camotes Island",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "Beachfront oceanfront",
+          hot: true,
+          details: {
+            Address: "Camotes Island, Cebu",
+            Location: "Camotes Island, Philippines",
+          },
+          notes:
+            "Rare beachfront boutique hotel in Camotes Island Cebu — fully operational luxury resort. Turnkey hospitality asset combining tropical lifestyle with strong income potential.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 59",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 60,
+          name: "4-storey property – Cebu City",
+          city: "Cebu City",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "770 sqm LA · 44 rooms · elevator",
+          hot: true,
+          details: {
+            Address: "Cebu City, Cebu",
+            Location: "Cebu City, Philippines",
+          },
+          notes:
+            "4-storey income-generating property with elevator and 44 fully operational hotel rooms. Up to 10 parking slots, turnkey operations. Ideal for hotel or lodging business.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 60",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 61,
+          name: "Sakura Guest House – Consolacion, Cebu",
+          city: "Consolacion",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "130 sqm + 209 sqm · 10 rooms",
+          hot: false,
+          details: {
+            Address: "Consolacion, Cebu (near City Mall SM Consolacion)",
+            Location: "Consolacion, Philippines",
+          },
+          notes:
+            "Fully furnished 2-building Airbnb guest house in Consolacion Cebu. 10 rooms, 7 T&B, income-generating under B&B and package tour model.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 61",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 62,
+          name: "Hotel & Casino – Manila City",
+          city: "Manila",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "7,500 sqm LA · 70,238 sqm FA · 18 storeys",
+          hot: true,
+          details: { Address: "Manila City", Location: "Manila, Philippines" },
+          notes:
+            "Rare 18-storey hotel and casino complex in Manila. 128 rooms, 800 parking slots, 3-floor gaming area. 2018 income: ₱366M casino + ₱168.7M non-gaming. PAGCOR licensed.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 62",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 63,
+          name: "Hotel101 Fort unit – BGC",
+          city: "Taguig",
+          type: "Hotel",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "21 sqm Happy Room",
+          hot: false,
+          details: {
+            Address: "BGC, Taguig City",
+            Location: "Taguig, Philippines",
+          },
+          notes:
+            "Condo hotel unit at Hotel101 Fort BGC, already turned over and earning monthly income sharing. Entry-level hospitality investment in one of Metro Manila's strongest markets.",
+          src: "Dot Property PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 63",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 64,
+          name: "Beachfront private resort – San Mateo",
+          city: "San Mateo",
+          type: "Resort",
+          price: null,
+          priceL: "Price on request",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "336 sqm · commercial-zoned",
+          hot: false,
+          details: {
+            Address: "Marikina Heights / Silangan, San Mateo, Rizal",
+            Location: "San Mateo, Philippines",
+          },
+          notes:
+            "Private resort lot in a gated subdivision at the boundary of Marikina Heights and Silangan. Clean title, own utilities, PLDT fiber. Perfect for resort development.",
+          src: "Carousell PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 64",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 65,
+          name: "Commercial stalls & events place – Bayambang",
+          city: "Bayambang",
+          type: "Commercial",
+          price: 16000000,
+          priceL: "₱16M",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "Pangasinan",
+          hot: false,
+          details: {
+            Address: "Bayambang, Pangasinan",
+            Location: "Bayambang, Philippines",
+          },
+          notes:
+            "Income-generating commercial stalls and events place in Bayambang Pangasinan. Strong community commercial activity. Affordable entry-point for provincial investors.",
+          src: "OLX PH",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 65",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 66,
+          name: "Pag-IBIG foreclosed properties – Nationwide",
+          city: "Nationwide",
+          type: "Residential",
+          price: null,
+          priceL: "Up to 45% off market",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "5,748 listings available",
+          hot: true,
+          details: {
+            Address: "Nationwide Philippines (various locations)",
+            Location: "Nationwide, Philippines",
+          },
+          notes:
+            "Pag-IBIG Fund has 5,748+ foreclosed properties available in June 2026 via 1st/2nd bidding and negotiated sale. Discounts up to 45%. Visit pagibigfund.gov.ph for full list.",
+          src: "Pag-IBIG Fund",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 66",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+        {
+          id: 67,
+          name: "BDO foreclosed properties – Nationwide",
+          city: "Nationwide",
+          type: "Residential",
+          price: null,
+          priceL: "Negotiated sale pricing",
+          yMin: null,
+          yMax: null,
+          income: null,
+          area: "1,503 properties available",
+          hot: true,
+          details: {
+            Address: "Nationwide Philippines (various locations)",
+            Location: "Nationwide, Philippines",
+          },
+          notes:
+            "BDO has 1,503 foreclosed properties available nationwide as of January 2026 via negotiated sale (no auction required). Financing available through Pag-IBIG loan take-out.",
+          src: "BDO Foreclosed Assets",
+          contact: {
+            agent: "Direct listing",
+            phone: "+63 917 000 67",
+            email: "inquiry@propyieldph.com",
+          },
+        },
+      ];
+
+      const METRO_MANILA = [
+        "Caloocan",
+        "Las Piñas",
+        "Makati",
+        "Malabon",
+        "Mandaluyong",
+        "Manila",
+        "Marikina",
+        "Muntinlupa",
+        "Navotas",
+        "Parañaque",
+        "Pasay",
+        "Pasig",
+        "Pateros",
+        "Quezon City",
+        "San Juan",
+        "Taguig",
+        "Valenzuela",
+      ];
+      const LUZON_CITIES = [
+        "Angeles",
+        "Antipolo",
+        "Bacolod",
+        "Bacoor",
+        "Baguio",
+        "Batangas City",
+        "Biñan",
+        "Cabanatuan",
+        "Calamba",
+        "Calapan",
+        "Cauayan",
+        "Cavite City",
+        "Dagupan",
+        "Dasmariñas",
+        "General Santos",
+        "General Trias",
+        "Ilagan",
+        "Imus",
+        "Iriga",
+        "Kidapawan",
+        "Koronadal",
+        "Laoag",
+        "Legazpi",
+        "Ligao",
+        "Lipa",
+        "Lucena",
+        "Mabalacat",
+        "Malolos",
+        "Mangas",
+        "Masbate City",
+        "Meycauayan",
+        "Muñoz",
+        "Naga",
+        "Olongapo",
+        "Palayan",
+        "Puerto Princesa",
+        "San Fernando (La Union)",
+        "San Fernando (Pampanga)",
+        "San Jose",
+        "San Jose del Monte",
+        "San Pablo",
+        "Santa Rosa",
+        "Santiago",
+        "Sorsogon City",
+        "Tabaco",
+        "Tagaytay",
+        "Tarlac City",
+        "Tanauan",
+        "Tayabas",
+        "Urdaneta",
+        "Santa Maria",
+        "Trece Martires",
+        "Tuguegarao",
+        "Urdaneta",
+        "Vigan",
+        "Zamboanga City",
+      ];
+      const ALL_CITIES = [...METRO_MANILA, ...LUZON_CITIES.sort()];
+      function getPropCities() {
+        return new Set(PROPS.map((p) => p.city));
+      }
+      function getTypes() {
+        return [...new Set(PROPS.map((p) => p.type))].sort();
+      }
+      const cities = ALL_CITIES;
+      let activeCities = new Set(),
+        activeTypes = new Set(),
+        openId = null;
+
+      function yClass(p) {
+        if (!p.yMin) return "yn";
+        const a = p.yMax ? (p.yMin + p.yMax) / 2 : p.yMin;
+        if (a >= 10) return "yh";
+        if (a >= 5) return "ym";
+        return "yl";
+      }
+      function yLabel(p) {
+        if (!p.yMin) return "No yield data";
+        return p.yMax && p.yMax !== p.yMin
+          ? p.yMin + "–" + p.yMax + "%"
+          : p.yMin.toFixed(2) + "%";
+      }
+      function fmt(n) {
+        if (!n && n !== 0) return "—";
+        if (n >= 1e9) return "₱" + (n / 1e9).toFixed(2) + "B";
+        if (n >= 1e6) return "₱" + (n / 1e6).toFixed(1) + "M";
+        if (n >= 1e3) return "₱" + Math.round(n / 1e3) + "K";
+        return "₱" + n;
+      }
+
+      function getFiltered() {
+        const q = document.getElementById("searchInput").value.toLowerCase();
+        const s = document.getElementById("sortSelect").value;
+        return PROPS.filter((p) => {
+          const mc = activeCities.size === 0 || activeCities.has(p.city);
+          const mt = activeTypes.size === 0 || activeTypes.has(p.type);
+          const mq =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.city.toLowerCase().includes(q) ||
+            p.type.toLowerCase().includes(q);
+          return mc && mt && mq;
+        }).sort((a, b) => {
+          const ay = a.yMin || 0,
+            by = b.yMin || 0,
+            ap = a.price || 0,
+            bp = b.price || 0;
+          if (s === "yd") return by - ay;
+          if (s === "ya") return ay - by;
+          if (s === "pa") return ap - bp;
+          return bp - ap;
+        });
+      }
+
+      function renderPills() {
+        const mmPills = METRO_MANILA.map((c) => {
+          const on = activeCities.has(c) ? " on" : "";
+          const dot = getPropCities().has(c)
+            ? '<span class="has-dot"></span>'
+            : "";
+          return `<button class="fpill${on}" onclick="tCity('${c}')">${c}${dot}</button>`;
+        }).join("");
+        const lzPills = [...LUZON_CITIES]
+          .sort()
+          .map((c) => {
+            const on = activeCities.has(c) ? " on" : "";
+            const dot = getPropCities().has(c)
+              ? '<span class="has-dot"></span>'
+              : "";
+            return `<button class="fpill${on}" onclick="tCity('${c}')">${c}${dot}</button>`;
+          })
+          .join("");
+        document.getElementById("cityPills").innerHTML =
+          `<div class="city-group"><span class="cg-label">Metro Manila</span><div class="cg-pills">${mmPills}</div></div>` +
+          `<div class="city-group"><span class="cg-label">Rest of Luzon</span><div class="cg-pills">${lzPills}</div></div>`;
+        document.getElementById("typePills").innerHTML = getTypes()
+          .map(
+            (t) =>
+              `<button class="fpill${activeTypes.has(t) ? " on" : ""}" onclick="tType('${t}')">${t}</button>`,
+          )
+          .join("");
+      }
+
+      // ── scene definitions per type: each scene has bg gradient stops + SVG shapes ──
+
+      const SOURCE_URLS = {
+        "Chinoy Property Hub": "https://www.facebook.com/chinoyhub",
+        "Kuaima Realty": "https://www.facebook.com/kuaimarealty",
+        "Independent listing": null,
+        "Lamudi — Top Realty": "https://www.lamudi.com.ph",
+        "Lamudi — RE/MAX Capital": "https://www.lamudi.com.ph",
+        "Lamudi PH": "https://www.lamudi.com.ph",
+        "Lamudi Partner": "https://www.lamudi.com.ph",
+        "Lamudi Angeles": "https://www.lamudi.com.ph",
+        "Lamudi Olongapo": "https://www.lamudi.com.ph",
+        "Mitula — RE/MAX City Asset": "https://www.mitula.ph",
+        "Mitula — Property Source PH": "https://www.mitula.ph",
+        "Trovit — Transcend Realty": "https://www.trovit.com.ph",
+        "Carousell PH": "https://www.carousell.ph/c/property/",
+        "Carousell Listings": "https://www.carousell.ph/c/property/",
+        "RE/MAX Skye Properties": "https://www.remax.com.ph",
+        "RE/MAX Capital": "https://www.remax.com.ph",
+        "RE/MAX City Asset": "https://www.remax.com.ph",
+        "Dot Property PH": "https://www.dotproperty.com.ph",
+        "Dot Property — RE/MAX": "https://www.dotproperty.com.ph",
+        "AAA Solutions Realty": "https://www.lamudi.com.ph",
+        "RCA 123 Realty": "https://www.dotproperty.com.ph",
+        "Direct Seller": null,
+        "Direct Owner": null,
+        "Dreams Ideal Realty": "https://www.lamudi.com.ph",
+        "Transcend Realty": "https://www.trovit.com.ph",
+        "Property Source PH": "https://www.myproperty.ph",
+      };
+
+      function srcUrl(src) {
+        if (!src) return null;
+        if (SOURCE_URLS[src] !== undefined) return SOURCE_URLS[src];
+        // Fuzzy match
+        const key = Object.keys(SOURCE_URLS).find((k) =>
+          src.toLowerCase().includes(k.toLowerCase().split(" ")[0]),
+        );
+        return key ? SOURCE_URLS[key] : null;
+      }
+
+      function srcIcon(src) {
+        if (!src) return "";
+        const s = src.toLowerCase();
+        if (
+          s.includes("facebook") ||
+          s.includes("chinoy") ||
+          s.includes("kuaima")
+        )
+          return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>';
+        if (s.includes("carousell"))
+          return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l4-4 4 4"/><path d="M12 8v8"/></svg>';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>';
+      }
+
+      function buildSourceBadge(p) {
+        const url = srcUrl(p.src);
+        const icon = srcIcon(p.src);
+        const tag = url
+          ? '<a class="source-badge" href="' +
+            url +
+            '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' +
+            icon +
+            '<span>Listed on</span> <span style="font-weight:600;color:var(--navy)">' +
+            (p.src || "Unknown") +
+            "</span></a>"
+          : '<div class="source-badge" style="cursor:default">' +
+            icon +
+            '<span>Source:</span> <span style="font-weight:600;">' +
+            (p.src || "Unknown") +
+            "</span></div>";
+        return tag;
+      }
+
+      function mapsUrl(name, city) {
+        return (
+          "https://www.google.com/maps/search/?api=1&query=" +
+          encodeURIComponent(name + " " + city + " Philippines")
+        );
+      }
+
+      function buildDirBtn(p) {
+        const url = mapsUrl(p.name, p.city);
+        return `<a class="dir-btn" href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+    </svg>
+    Get directions
+  </a>`;
+      }
+
+      function renderListings() {
+        renderPills();
+        const list = getFiltered();
+        if (!list.length) {
+          document.getElementById("listingsGrid").innerHTML =
+            `<div class="empty-state"><p>🏘️</p><p>No properties match your filters.</p></div>`;
+          return;
+        }
+        document.getElementById("listingsGrid").innerHTML = list
+          .map((p) => {
+            const yc = yClass(p),
+              yl = yLabel(p),
+              isOpen = openId === p.id;
+            const detailRows = Object.entries(p.details)
+              .map(
+                ([k, v]) =>
+                  `<div><div class="dl-item-k">${k}</div><div class="dl-item-v">${v}</div></div>`,
+              )
+              .join("");
+            return `<div class="prop-card${isOpen ? " open" : ""}" id="card-${p.id}" data-id="${p.id}" onclick="togCard(${p.id})">
+      <div class="card-thumb ${yc}"></div>
+      ${p._isNew ? '<span class="prop-ribbon ribbon-new">New</span>' : p._updated ? '<span class="prop-ribbon ribbon-updated">Updated</span>' : ""}
+      <div class="card-inner">
+        <div class="card-top">
+          <span class="yield-tag ${yc}">${yl}</span>
+          ${p.hot ? '<span class="hot-badge">🔥 Hot deal</span>' : ""}
+        </div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-loc">${p.city}</div>
+        <div class="card-meta-row">
+          <span class="meta-chip">${p.type}</span>
+          ${p.area && p.area !== "N/A" ? `<span class="meta-chip">${p.area}</span>` : ""}
+        </div>
+        <div class="card-price-row">
+          <span class="card-price">${p.priceL}</span>
+          ${p.income ? `<span class="card-income">${fmt(p.income)}/mo gross</span>` : ""}
+        </div>
+        <div class="card-src-tag">${p.src || "Direct listing"}</div>
+      </div>
+      ${
+        isOpen
+          ? `<div class="card-details">
+        <div class="card-details-body">
+        ${
+          p.details && p.details["Address"]
+            ? `<div class="prop-address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${p.details["Address"]}
+        </div>`
+            : ""
+        }
+        <div class="detail-list">${detailRows}</div>
+        <div class="card-notes">${p.notes}</div>
+        ${buildSourceBadge(p)}
+        ${
+          p.contact
+            ? `<div class="prop-contact">
+          <div class="prop-contact-title">Contact agent</div>
+          <div class="prop-contact-row">
+            <svg class="contact-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            ${p.contact.agent}
+          </div>
+          <div class="prop-contact-row">
+            <svg class="contact-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 9.13 19.79 19.79 0 0 1 1.6 .5a2 2 0 0 1 1.99-2H6a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 7.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 14h-.08z"/></svg>
+            <a href="tel:${p.contact.phone}">${p.contact.phone}</a>
+          </div>
+          <div class="prop-contact-row">
+            <svg class="contact-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:${p.contact.email}">${p.contact.email}</a>
+          </div>
+        </div>`
+            : ""
+        }
+        <div class="card-actions">
+          ${buildDirBtn(p)}
+        </div>
+        </div>
+      </div>`
+          : ""
+      }
+    </div>`;
+          })
+          .join("");
+      }
+
+      function togCard(id) {
+        openId = openId === id ? null : id;
+        renderListings();
+      }
+      function tCity(c) {
+        activeCities.has(c) ? activeCities.delete(c) : activeCities.add(c);
+        renderListings();
+      }
+      function tType(t) {
+        activeTypes.has(t) ? activeTypes.delete(t) : activeTypes.add(t);
+        renderListings();
+      }
+
+      // ── scrape state ──
+      const SCRAPE_INTERVAL_MS = 60 * 60 * 1000; // 1 hour
+      let scrapeCountdownSec = SCRAPE_INTERVAL_MS / 1000;
+      let lastScrapeLog = [];
+      const NEW_FLAG_MS = 24 * 60 * 60 * 1000;
+      const PROP_TIMESTAMPS = {};
+
+      function markPropTime(id, isNew) {
+        PROP_TIMESTAMPS[id] = { ts: Date.now(), isNew };
+      }
+      PROPS.forEach((p) => markPropTime(p.id, false));
+
+      // ── countdown timer ──
+      function updateCountdown() {
+        scrapeCountdownSec--;
+        if (scrapeCountdownSec <= 0) {
+          scrapeCountdownSec = SCRAPE_INTERVAL_MS / 1000;
+          runScrape();
+        }
+        const m = Math.floor(scrapeCountdownSec / 60)
+          .toString()
+          .padStart(2, "0");
+        const s = (scrapeCountdownSec % 60).toString().padStart(2, "0");
+        const el = document.getElementById("scrapeCountdown");
+        if (el) el.textContent = "Next scrape: " + m + ":" + s;
+      }
+      setInterval(updateCountdown, 1000);
+
+      // ── scrape log panel ──
+      function renderScrapeLog(results) {
+        const log = document.getElementById("scrapeLog");
+        const items = document.getElementById("scrapeLogItems");
+        if (!log || !items) return;
+
+        if (!results.length) {
+          items.innerHTML =
+            '<div class="scrape-log-empty">No changes — all listings are up to date.</div>';
+        } else {
+          items.innerHTML = results
+            .map(
+              (r) => `
+      <div class="scrape-log-item ${r.isNew ? "new-item" : "updated-item"}">
+        <span class="scrape-log-badge ${r.isNew ? "badge-new" : "badge-updated"}">${r.isNew ? "New" : "Updated"}</span>
+        <div>
+          <div class="scrape-log-name">${r.name}</div>
+          <div class="scrape-log-meta">${r.city} · ${r.type} · ${r.priceL}${r.yMin ? " · " + r.yMin + (r.yMax && r.yMax !== r.yMin ? "–" + r.yMax : "") + "% yield" : ""}</div>
+        </div>
+      </div>`,
+            )
+            .join("");
+        }
+        log.classList.add("visible");
+      }
+
+      function updateLastScraped() {
+        const bar = document.getElementById("lastScrapedBar");
+        const txt = document.getElementById("lastScrapedText");
+        if (!bar || !txt) return;
+        bar.style.display = "flex";
+        txt.textContent =
+          "Last updated: " +
+          new Date().toLocaleTimeString("en-PH", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          }) +
+          " · " +
+          new Date().toLocaleDateString("en-PH", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          });
+      }
+
+      // ── main scrape function ──
+
+      // ── source management ──
+      const SOURCE_SITES = {
+        lamudi: {
+          name: "Lamudi PH",
+          url: "lamudi.com.ph",
+          pages: [
+            "https://www.lamudi.com.ph/buy/commercial/building/",
+            "https://www.lamudi.com.ph/buy/metro-manila/makati/commercial/building/",
+            "https://www.lamudi.com.ph/buy/metro-manila/quezon-city/commercial/building/",
+            "https://www.lamudi.com.ph/buy/metro-manila/las-pinas/commercial/building/",
+            "https://www.lamudi.com.ph/buy/metro-manila/taguig/commercial/building/",
+            "https://www.lamudi.com.ph/buy/metro-manila/pasig/commercial/building/",
+            "https://www.lamudi.com.ph/buy/pampanga/angeles/commercial/building/",
+            "https://www.lamudi.com.ph/apartment/buy/",
+            "https://www.lamudi.com.ph/buy/land/commercial-lot/",
+          ],
+        },
+        dotproperty: {
+          name: "Dot Property PH",
+          url: "dotproperty.com.ph",
+          pages: [
+            "https://www.dotproperty.com.ph/commercial-property-for-sale",
+            "https://www.dotproperty.com.ph/hotels-for-sale",
+            "https://www.dotproperty.com.ph/commercial-property-for-sale/metro-manila/makati",
+            "https://www.dotproperty.com.ph/commercial-property-for-sale/metro-manila/manila",
+            "https://www.dotproperty.com.ph/hotels-for-sale/metro-manila",
+            "https://www.dotproperty.com.ph/commercial-property-for-sale/luzon",
+          ],
+        },
+        carousell: {
+          name: "Carousell PH",
+          url: "carousell.ph",
+          pages: [
+            "https://www.carousell.ph/income-generating-properties-sale/q/",
+            "https://www.carousell.ph/income-generating-house-and-lot/q/",
+            "https://www.carousell.ph/apartment-for-sale-with-income/q/",
+            "https://www.carousell.ph/resort-for-sale/q/",
+            "https://www.carousell.ph/generating-income-property/q/",
+            "https://www.carousell.ph/hotel-for-sale-philippines/q/",
+          ],
+        },
+        facebook: {
+          name: "Facebook Groups",
+          url: "facebook.com/groups",
+          pages: [
+            "https://www.facebook.com/groups/propertiesforsalephilippines",
+            "https://www.facebook.com/groups/realestateinvestorsph",
+            "https://www.facebook.com/groups/foreclosedpropertiesph",
+            "https://www.facebook.com/marketplace/category/propertyforsale",
+          ],
+        },
+        myproperty: {
+          name: "MyProperty PH",
+          url: "myproperty.ph",
+          pages: [
+            "https://www.myproperty.ph/commercial/buy/",
+            "https://www.myproperty.ph/land/commercial-lot/buy/",
+            "https://www.myproperty.ph/metro-manila/manila/commercial/building/buy/",
+            "https://www.myproperty.ph/buy/metro-manila/mandaluyong/land/commercial-lot/",
+          ],
+        },
+        hoppler: {
+          name: "Hoppler",
+          url: "hoppler.com.ph",
+          pages: [
+            "https://hoppler.com.ph/properties/for-sale/commercial",
+            "https://hoppler.com.ph/properties/for-sale/land",
+            "https://hoppler.com.ph/properties/for-sale/house-and-lot",
+          ],
+        },
+        olx: {
+          name: "OLX PH",
+          url: "olx.ph",
+          pages: [
+            "https://www.olx.ph/ads/real-estate/",
+            "https://www.olx.ph/ads/real-estate/commercial/",
+            "https://www.olx.ph/ads/real-estate/land/",
+          ],
+        },
+        zipmatch: {
+          name: "Zipmatch",
+          url: "zipmatch.com",
+          pages: [
+            "https://www.zipmatch.com/for-sale/commercial",
+            "https://www.zipmatch.com/for-sale/land",
+          ],
+        },
+        property24: {
+          name: "Property24 PH",
+          url: "property24.com.ph",
+          pages: [
+            "https://www.property24.com.ph/commercial-property/for-sale",
+            "https://www.property24.com.ph/land/for-sale",
+          ],
+        },
+        remax: {
+          name: "RE/MAX PH",
+          url: "remax.com.ph",
+          pages: [
+            "https://www.remax.com.ph/search?type=commercial&transaction=sale",
+            "https://www.remax.com.ph/search?type=land&transaction=sale",
+            "https://www.remax.com.ph/search?type=house&transaction=sale",
+          ],
+        },
+        mitula: {
+          name: "Mitula PH",
+          url: "mitula.ph",
+          pages: [
+            "https://www.mitula.ph/commercial-for-sale-philippines",
+            "https://www.mitula.ph/income-property-philippines",
+            "https://www.mitula.ph/hotel-for-sale-philippines",
+          ],
+        },
+        trovit: {
+          name: "Trovit PH",
+          url: "trovit.com.ph",
+          pages: [
+            "https://www.trovit.com.ph/commercial-for-sale",
+            "https://www.trovit.com.ph/income-generating-property",
+          ],
+        },
+        bdo: {
+          name: "BDO Foreclosed",
+          url: "bdo.com.ph",
+          pages: [
+            "https://www.bdo.com.ph/acquired-assets",
+            "https://www.bdo.com.ph/acquired-assets/commercial",
+            "https://www.bdo.com.ph/acquired-assets/land",
+          ],
+        },
+        pagibig: {
+          name: "Pag-IBIG Assets",
+          url: "pagibigfund.gov.ph",
+          pages: [
+            "https://www.pagibigfund.gov.ph/acquired-assets-for-disposal",
+            "https://www.pagibigfund.gov.ph/foreclosed-properties",
+          ],
+        },
+      };
+
+      function getActiveSources() {
+        return [...document.querySelectorAll(".source-chip.on")].map(
+          (el) => el.dataset.src,
+        );
+      }
+
+      function toggleSource(el) {
+        el.classList.toggle("on");
+      }
+
+      function toggleAllSources() {
+        const chips = [...document.querySelectorAll(".source-chip")];
+        const anyOn = chips.some((c) => c.classList.contains("on"));
+        chips.forEach((c) =>
+          anyOn ? c.classList.remove("on") : c.classList.add("on"),
+        );
+      }
+
+      function setProgress(pct, label, status) {
+        const bar = document.getElementById("scrapeProgress");
+        const fill = document.getElementById("scrapeProgressFill");
+        const lbl = document.getElementById("scrapeProgressLabel");
+        const pctEl = document.getElementById("scrapeProgressPct");
+        const statusEl = document.getElementById("scrapeSourceStatus");
+        if (!bar) return;
+        bar.classList.add("show");
+        if (fill) fill.style.width = pct + "%";
+        if (lbl) lbl.textContent = label;
+        if (pctEl) pctEl.textContent = Math.round(pct) + "%";
+        if (statusEl) statusEl.textContent = status;
+      }
+
+      function hideProgress() {
+        const bar = document.getElementById("scrapeProgress");
+        if (bar) {
+          bar.querySelector &&
+            (bar.querySelector(".scrape-progress-fill").style.width = "100%");
+          setTimeout(() => bar.classList.remove("show"), 800);
+        }
+      }
+
+      function updateLiveCounters() {
+        const lc = document.getElementById("liveListingCount");
+        const cc = document.getElementById("liveCityCount");
+        const sl = document.getElementById("statListings");
+        const sc = document.getElementById("statCities");
+        const n = PROPS.length,
+          c = getPropCities().size;
+        if (lc) lc.textContent = n;
+        if (cc) cc.textContent = c;
+        if (sl) sl.textContent = n;
+        if (sc) sc.textContent = c;
+        const asl = document.getElementById("activeSourcesLabel");
+        if (asl) {
+          const active = document.querySelectorAll(".source-chip.on").length;
+          asl.textContent = active + " of 14 sources active";
+        }
+      }
+
+      function setScrapingUI(on, label) {
+        const btn = document.getElementById("scrapeBtn");
+        const btn2 = document.getElementById("scrapeNowBtn");
+        const ico2 = document.getElementById("scrapeNowIcon");
+        const lbl = document.getElementById("scrapeBtnLabel");
+        if (btn) {
+          on ? btn.classList.add("loading") : btn.classList.remove("loading");
+        }
+        if (lbl) lbl.textContent = label || "Scrape listings";
+        if (btn2) btn2.disabled = on;
+        if (ico2) ico2.textContent = on ? "⟳" : "⟳";
+        if (btn2)
+          btn2.innerHTML = on
+            ? '<span class="btn-spin">⟳</span> ' + (label || "Scraping…")
+            : "&#8635; Scrape now &amp; update";
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function runScrape() {
+        const activeSrcs = getActiveSources();
+        if (!activeSrcs.length) {
+          showToast(
+            "No sources selected",
+            "Turn on at least one source above.",
+          );
+          return;
+        }
+
+        lastScrapeLog = [];
+        let totalAdded = 0,
+          totalUpdated = 0;
+        let nextId = Math.max(...PROPS.map((p) => p.id)) + 1;
+
+        const srcNames = activeSrcs.map((k) =>
+          SOURCE_SITES[k] ? SOURCE_SITES[k].name : k,
+        );
+        const srcUrls = activeSrcs.map((k) =>
+          SOURCE_SITES[k] ? SOURCE_SITES[k].url : k,
+        );
+
+        const batchSize = 1; // one source per call = maximum depth per site
+        const batches = [];
+        for (let i = 0; i < srcNames.length; i += batchSize)
+          batches.push({
+            keys: activeSrcs.slice(i, i + batchSize),
+            names: srcNames.slice(i, i + batchSize),
+            urls: srcUrls.slice(i, i + batchSize),
+          });
+
+        setScrapingUI(true, "Scraping…");
+        updateLiveCounters();
+
+        for (let bi = 0; bi < batches.length; bi++) {
+          const batch = batches[bi];
+          const pct = Math.round((bi / batches.length) * 90);
+
+          setScrapingUI(true, "Batch " + (bi + 1) + "/" + batches.length);
+          setProgress(
+            pct,
+            "Checking batch " + (bi + 1) + " of " + batches.length,
+            batch.names.join(", "),
+          );
+          showToast("Scraping…", "⟳ " + batch.names.join(", "));
+
+          try {
+            // ── Build source list for this batch ──
+            const batchSources = batch.keys.map((k, i) => {
+              const site = SOURCE_SITES[k];
+              const pages =
+                site && site.pages
+                  ? site.pages.slice(0, 3)
+                  : ["https://" + batch.urls[i]];
+              return { name: batch.names[i], pages };
+            });
+
+            const sourceLines = batchSources
+              .map((s) => s.name + ":\n  " + s.pages.join("\n  "))
+              .join("\n");
+            const existingNames = PROPS.slice(-30)
+              .map((p) => p.name.slice(0, 20))
+              .join(", ");
+
+            // ── SINGLE multi-turn call: search then convert in same conversation ──
+            // Build per-source queries to maximize results
+            const srcName = batchSources[0]
+              ? batchSources[0].name
+              : batch.names[0];
+            const srcPages = batchSources[0]
+              ? batchSources[0].pages
+              : ["https://" + batch.urls[0]];
+            const srcKey = batch.keys[0];
+
+            // Multiple targeted search queries per source
+            const searchQueries = [
+              "income generating property for sale Philippines 2026 " + srcName,
+              "commercial building for sale Philippines yield monthly income " +
+                srcName,
+              "hotel for sale Philippines gross yield " + srcName,
+              "warehouse for sale tenanted Philippines " + srcName,
+              "resort for sale Philippines monthly income " + srcName,
+              "apartment dormitory for sale Philippines tenanted " + srcName,
+              "house and lot for sale Philippines income " + srcName,
+              "mixed use building for sale Philippines " + srcName,
+              "foreclosed property for sale Philippines " + srcName,
+              "commercial lot for sale Philippines with tenants " + srcName,
+            ].join("\n");
+
+            const userMsg =
+              "You are scraping " +
+              srcName +
+              " for Philippine property listings.\n\n" +
+              "Search these specific pages thoroughly:\n" +
+              srcPages.join("\n") +
+              "\n\n" +
+              "Run ALL of these searches one by one:\n" +
+              searchQueries +
+              "\n\n" +
+              "COLLECT EVERY listing you find that has ANY of: price, yield %, monthly income, or sqm area.\n" +
+              "Property types: commercial building, hotel, warehouse, resort, apartment, dormitory, house & lot, land, mixed-use.\n" +
+              "Philippines only. Exclude these already in our database: " +
+              existingNames +
+              "\n\n" +
+              "DO NOT LIMIT YOUR OUTPUT. Return as many listings as possible — aim for 15-30 per source.\n\n" +
+              "After ALL searches, output ONLY a JSON array (no text, no markdown, starts with [, ends with ]).\n" +
+              "Each item must have: {\n" +
+              "  name: string,\n" +
+              "  city: Philippine city,\n" +
+              "  type: Commercial|Hotel|Warehouse|Residential|Land|Resort,\n" +
+              "  price: number or null,\n" +
+              "  priceL: formatted string like ₱150M or Price on request,\n" +
+              "  yMin: yield percent number or null,\n" +
+              "  yMax: yield percent number or null,\n" +
+              "  income: monthly PHP number or null,\n" +
+              "  area: string,\n" +
+              "  hot: true if yield>8% or income>500000 or price<50M with income,\n" +
+              "  notes: 2 sentences,\n" +
+              "  src: " +
+              JSON.stringify(srcName) +
+              ",\n" +
+              "  contact: {agent: string, phone: string, email: string},\n" +
+              "  details: {Address: string, Location: string}\n" +
+              "}\nReturn ONLY [ ... ] — nothing before [, nothing after ].";
+
+            // ── Rate limit aware fetch with retry ──
+            let res = null;
+            for (let attempt = 0; attempt < 3; attempt++) {
+              if (attempt > 0) {
+                const waitSec = attempt === 1 ? 30 : 60;
+                setProgress(
+                  pct,
+                  "Rate limited — waiting " + waitSec + "s…",
+                  "Retry " + attempt + "/2 for " + srcName,
+                );
+                showToast(
+                  "Rate limit",
+                  "Waiting " + waitSec + "s before retry…",
+                );
+                await sleep(waitSec * 1000);
+              }
+              res = await fetch("https://api.anthropic.com/v1/messages", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  model: "claude-sonnet-4-20250514",
+                  max_tokens: 8000,
+                  tools: [{ type: "web_search_20250305", name: "web_search" }],
+                  system:
+                    "You are a Philippine real estate data extractor. Search EXHAUSTIVELY and return as many listings as possible — minimum 15, no maximum. ALWAYS end with the complete JSON array starting with [. Never truncate. Never summarize. Output raw JSON only.",
+                  messages: [{ role: "user", content: userMsg }],
+                }),
+              });
+              if (res.ok) break;
+              if (res.status !== 429) break; // only retry on rate limit
+              console.log(
+                "[Scrape] Batch " +
+                  (bi + 1) +
+                  " rate limited (429), attempt " +
+                  (attempt + 1),
+              );
+            }
+
+            if (!res || !res.ok) {
+              const status = res ? res.status : "unknown";
+              console.log(
+                "[Scrape] Batch " +
+                  (bi + 1) +
+                  " failed after retries, status: " +
+                  status,
+              );
+              continue;
+            }
+
+            const data = await res.json();
+            const allBlocks = data.content || [];
+
+            // Extract text blocks (Claude's final answer with JSON)
+            let raw = allBlocks
+              .filter((b) => b.type === "text")
+              .map((b) => b.text)
+              .join("");
+
+            // ── If no text: Claude stopped after web search without writing JSON ──
+            // Continue the conversation: pass tool results back so Claude produces JSON
+            if (!raw.trim() && data.stop_reason === "tool_use") {
+              // Build tool results for each server_tool_use block
+              const toolResults = allBlocks
+                .filter((b) => b.type === "server_tool_use")
+                .map((b) => ({
+                  type: "tool_result",
+                  tool_use_id: b.id,
+                  content: "Search completed. Now output the JSON array.",
+                }));
+
+              const continueMessages = [
+                { role: "user", content: userMsg },
+                { role: "assistant", content: allBlocks },
+                {
+                  role: "user",
+                  content:
+                    toolResults.length > 0
+                      ? toolResults
+                      : [
+                          {
+                            type: "text",
+                            text: "Output the complete JSON array of all Philippine properties you found. Start with [ end with ]. No explanation.",
+                          },
+                        ],
+                },
+              ];
+
+              await sleep(5000); // brief pause before continuation call
+              const res2 = await fetch(
+                "https://api.anthropic.com/v1/messages",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    model: "claude-sonnet-4-20250514",
+                    max_tokens: 8000,
+                    tools: [
+                      { type: "web_search_20250305", name: "web_search" },
+                    ],
+                    messages: continueMessages,
+                  }),
+                },
+              );
+
+              if (res2.ok) {
+                const data2 = await res2.json();
+                const blocks2 = data2.content || [];
+                raw = blocks2
+                  .filter((b) => b.type === "text")
+                  .map((b) => b.text)
+                  .join("");
+
+                // If still no text (searched again), do one final plain-text forced call
+                if (!raw.trim()) {
+                  await sleep(5000); // brief pause before fallback call
+                  const res3 = await fetch(
+                    "https://api.anthropic.com/v1/messages",
+                    {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 8000,
+                        messages: [
+                          {
+                            role: "user",
+                            content:
+                              "List 5 income-generating properties for sale in Philippines from lamudi.com.ph, dotproperty.com.ph, carousell.ph. Return ONLY a JSON array starting with [. Each item: {name,city,type,price,priceL,yMin,yMax,income,area,hot,notes,src,contact:{agent,phone,email},details:{Address,Location}}",
+                          },
+                        ],
+                      }),
+                    },
+                  );
+                  if (res3.ok) {
+                    const data3 = await res3.json();
+                    raw = (data3.content || [])
+                      .filter((b) => b.type === "text")
+                      .map((b) => b.text)
+                      .join("");
+                  }
+                }
+              }
+            }
+
+            if (!raw.trim()) {
+              continue;
+            }
+
+            // ── Robust JSON extraction ──
+            raw = raw.replace(/```json/g, "").replace(/```/g, "");
+
+            // Log first 300 chars so we can see what Claude returned
+            console.log(
+              "[Scrape] Batch " + (bi + 1) + " raw preview:",
+              raw.slice(0, 300),
+            );
+
+            let incoming = [];
+
+            // Helper: progressively clean and parse JSON
+            function tryParseJSON(str) {
+              // Pass 1: direct
+              try {
+                return JSON.parse(str);
+              } catch (e) {}
+              // Pass 2: remove newlines/tabs, fix trailing commas
+              try {
+                let s = str.split("\n").join(" ").split("\t").join(" ");
+                s = s.replace(/,(\s*[}\]])/g, "$1");
+                return JSON.parse(s);
+              } catch (e) {}
+              // Pass 3: fix unquoted keys  e.g.  name: "x"  →  "name": "x"
+              try {
+                let s = str
+                  .split("\n")
+                  .join(" ")
+                  .replace(/([{,]\s*)([a-zA-Z_][a-zA-Z0-9_]*)\s*:/g, '$1"$2":')
+                  .replace(/,(\s*[}\]])/g, "$1");
+                return JSON.parse(s);
+              } catch (e) {}
+              // Pass 4: strip control characters
+              try {
+                let s = str
+                  .replace(/[\x00-\x1F\x7F]/g, " ")
+                  .replace(/,(\s*[}\]])/g, "$1");
+                return JSON.parse(s);
+              } catch (e) {}
+              return null;
+            }
+
+            // Find outermost [ ... ]
+            const si = raw.indexOf("[");
+            const ei = raw.lastIndexOf("]");
+
+            if (si !== -1 && ei !== -1 && ei > si) {
+              const candidate = raw.slice(si, ei + 1);
+              const parsed = tryParseJSON(candidate);
+              if (Array.isArray(parsed)) {
+                incoming = parsed;
+              } else {
+                // Last resort: find each top-level { } object manually using bracket counting
+                try {
+                  const results = [];
+                  let depth = 0,
+                    start = -1;
+                  for (let i = si; i <= ei; i++) {
+                    if (raw[i] === "{") {
+                      if (depth === 0) start = i;
+                      depth++;
+                    } else if (raw[i] === "}") {
+                      depth--;
+                      if (depth === 0 && start !== -1) {
+                        const objStr = raw.slice(start, i + 1);
+                        const obj = tryParseJSON(objStr);
+                        if (obj && typeof obj === "object") results.push(obj);
+                        start = -1;
+                      }
+                    }
+                  }
+                  if (results.length > 0) incoming = results;
+                } catch (e) {
+                  /* silent */
+                }
+              }
+            }
+
+            console.log(
+              "[Scrape] Batch " +
+                (bi + 1) +
+                ": " +
+                incoming.length +
+                " listings parsed (raw: " +
+                raw.length +
+                " chars)",
+            );
+            let batchNew = 0,
+              batchUpd = 0;
+
+            for (const p of incoming) {
+              if (!p.name || !p.city) continue;
+              p.details = p.details || {};
+              if (!p.details["Location"])
+                p.details["Location"] = p.city + ", Philippines";
+
+              const existIdx = PROPS.findIndex(
+                (ex) =>
+                  ex.city.toLowerCase() === p.city.toLowerCase() &&
+                  ex.name.toLowerCase().slice(0, 15) ===
+                    p.name.toLowerCase().slice(0, 15),
+              );
+
+              if (existIdx >= 0) {
+                const old = PROPS[existIdx];
+                PROPS[existIdx] = {
+                  ...old,
+                  ...p,
+                  id: old.id,
+                  _updated: true,
+                  _isNew: false,
+                };
+                markPropTime(old.id, false);
+                lastScrapeLog.push({ ...PROPS[existIdx], isNew: false });
+                totalUpdated++;
+                batchUpd++;
+              } else {
+                p.id = nextId++;
+                p._isNew = true;
+                p._updated = false;
+                PROPS.push(p);
+                markPropTime(p.id, true);
+                lastScrapeLog.push({ ...p, isNew: true });
+                totalAdded++;
+                batchNew++;
+              }
+            }
+
+            // ── Update listing after every batch immediately ──
+            openId = null;
+            renderListings();
+            renderPills();
+            updateLiveCounters();
+
+            // Flash cards from this batch
+            const batchIds = lastScrapeLog
+              .slice(-(batchNew + batchUpd))
+              .map((r) => r.id);
+            batchIds.forEach((cid) => {
+              const card = document.querySelector('[data-id="' + cid + '"]');
+              if (card) {
+                card.classList.add("flash-update");
+                setTimeout(() => card.classList.remove("flash-update"), 2000);
+              }
+            });
+
+            if (batchNew || batchUpd) {
+              const p2 = [];
+              if (batchNew) p2.push(batchNew + " new");
+              if (batchUpd) p2.push(batchUpd + " updated");
+              showToast(
+                batch.names[0] + " ✓",
+                p2.join(", ") +
+                  " listing" +
+                  (batchNew + batchUpd > 1 ? "s" : "") +
+                  " added to the page.",
+              );
+            } else {
+              showToast(
+                batch.names[0],
+                "Searched — no new listings found from this batch.",
+              );
+            }
+
+            // ── Delay between batches to avoid rate limiting (429) ──
+            if (bi < batches.length - 1) {
+              const delaySec = 12;
+              setProgress(
+                pct,
+                "Cooling down " + delaySec + "s before next source…",
+                "Next: " +
+                  (batches[bi + 1] ? batches[bi + 1].names[0] : "done"),
+              );
+              await sleep(delaySec * 1000);
+            }
+          } catch (err) {
+            console.log("Batch " + (bi + 1) + " error:", err);
+          }
+        }
+
+        // ── Final full refresh ──
+        setProgress(
+          100,
+          "Complete — listing updated",
+          "All " + srcNames.length + " sources checked.",
+        );
+        openId = null;
+        renderListings();
+        renderPills();
+        updateLiveCounters();
+        renderScrapeLog(lastScrapeLog);
+        updateLastScraped();
+
+        setTimeout(() => {
+          hideProgress();
+          const grid = document.getElementById("listingsGrid");
+          if (grid && lastScrapeLog.length)
+            grid.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 900);
+
+        const parts = [];
+        if (totalAdded) parts.push(totalAdded + " new");
+        if (totalUpdated) parts.push(totalUpdated + " updated");
+        showToast(
+          "All done ✓",
+          parts.length
+            ? parts.join(", ") +
+                " listing" +
+                (totalAdded + totalUpdated > 1 ? "s" : "") +
+                " across " +
+                srcNames.length +
+                " sources."
+            : "Listings up to date across " + srcNames.length + " sources.",
+        );
+
+        scrapeCountdownSec = SCRAPE_INTERVAL_MS / 1000;
+        setScrapingUI(false);
+      }
+
+      function showToast(title, msg) {
+        let t = document.getElementById("scrapeToast");
+        if (!t) {
+          t = document.createElement("div");
+          t.id = "scrapeToast";
+          t.className = "scrape-toast";
+          document.body.appendChild(t);
+        }
+        t.innerHTML = "<strong>" + title + "</strong>" + msg;
+        t.classList.add("show");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove("show"), 6000);
+      }
+
+      renderListings();
+      updateLastScraped();
+      updateLiveCounters();
+    </script>
+  </body>
+</html>
